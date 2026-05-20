@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 星座遊戲測驗 — 你是哪個遊戲角色？</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: #0a0a1a;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .starfield {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      margin-bottom: 20px;
+    }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links a {
+      color: #888;
+      text-decoration: none;
+      padding: 8px 15px;
+      font-size: 0.9rem;
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .header { text-align: center; margin-bottom: 30px; }
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .header p { color: #888; font-size: 0.95rem; }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .progress-container { margin-bottom: 25px; }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f093fb, #f5576c);
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    .question-area { text-align: center; margin-bottom: 25px; }
+    .zodiac-icon { font-size: 3rem; margin-bottom: 15px; }
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #fff;
+    }
+
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 15px 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .option:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.3);
+      transform: translateX(5px);
+    }
+    .option.selected {
+      background: linear-gradient(135deg, rgba(240,147,251,0.2), rgba(245,87,108,0.2));
+      border-color: #f093fb;
+    }
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .option.selected .option-letter {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+    .option-text { font-size: 1rem; line-height: 1.5; }
+
+    /* 結果頁面 */
+    #resultSection { display: none; text-align: center; }
+    #resultSection.active { display: block; }
+    .result-icon { font-size: 5rem; margin-bottom: 20px; }
+    .result-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .result-subtitle { color: #aaa; margin-bottom: 20px; }
+    .result-desc {
+      color: #ccc;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    .match-items { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 25px; }
+    .match-item {
+      background: rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    .btn-group { display: flex; gap: 12px; justify-content: center; }
+    .btn {
+      padding: 12px 30px;
+      border-radius: 25px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn:hover { transform: scale(1.05); }
+
+    .fade-in { animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="starfield" id="starfield"></div>
+
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">✨ 星座命理</div>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="quiz.html" class="active">遊戲測驗</a>
+      </div>
+    </nav>
+
+    <div class="header">
+      <h1>🎮 星座遊戲測驗</h1>
+      <p>你是哪個遊戲角色？</p>
+    </div>
+
+    <div class="card">
+      <!-- 進度條 -->
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-text">
+          <span>題目 <span id="currentQ">1</span> / <span id="totalQ">8</span></span>
+          <span id="progressPct">12%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 12%;"></div>
+        </div>
+      </div>
+
+      <!-- 問題區 -->
+      <div class="question-area" id="quizSection">
+        <div class="zodiac-icon" id="zodiacIcon">🎮</div>
+        <div class="question-text" id="questionText">載入中...</div>
+      </div>
+
+      <div class="options" id="optionsContainer"></div>
+
+      <!-- 結果區 -->
+      <div id="resultSection">
+        <div class="result-icon" id="resultZodiac">♈</div>
+        <div class="result-title" id="resultTitle">牡羊座遊俠</div>
+        <div class="result-subtitle" id="resultSubtitle">🔥 熱血衝鋒型的玩家！</div>
+        <div class="result-desc" id="resultDesc">你是那種喜歡衝在最前面的人！</div>
+        <div class="match-items" id="matchItems"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="shareResult()">分享結果</button>
+          <button class="btn btn-secondary" onclick="restartQuiz()">重新測驗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// === 星座遊戲測驗資料 ===
+const quizData = [
+  {
+    icon: '⚔️',
+    question: '在遊戲中，你最喜歡什麼類型的挑戰？',
+    options: [
+      { text: '緊張刺激的即時戰鬥', scores: { aries: 3, leo: 2, scorpio: 1 } },
+      { text: '需要深思熟慮的策略規劃', scores: { virgo: 3, aquarius: 2, capricorn: 1 } },
+      { text: '自由探索與冒險解謎', scores: { sagittarius: 3, gemini: 2, pisces: 1 } },
+      { text: '與隊友合作的團隊任務', scores: { cancer: 3, libra: 2, taurus: 1 } }
+    ]
+  },
+  {
+    icon: '🎯',
+    question: '你對遊戲中的收集要素有什麼看法？',
+    options: [
+      { text: '一定要全部收集完成！', scores: { taurus: 3, virgo: 2, capricorn: 1 } },
+      { text: '有興趣的就收集，隨緣', scores: { gemini: 3, aquarius: 2, sagittarius: 1 } },
+      { text: '不太在意，專注主線', scores: { aries: 3, leo: 2, scorpio: 1 } },
+      { text: '收集是為了變強或交易', scores: { cancer: 3, taurus: 2, pisces: 1 } }
+    ]
+  },
+  {
+    icon: '👥',
+    question: '和朋友一起玩遊戲時，你通常扮演什麼角色？',
+    options: [
+      { text: '領頭的指揮官，制定策略', scores: { leo: 3, aries: 2, scorpio: 1 } },
+      { text: '可靠的後勤支援', scores: { cancer: 3, taurus: 2, virgo: 1 } },
+      { text: '氣氛製造者，帶動歡樂', scores: { gemini: 3, sagittarius: 2, libra: 1 } },
+      { text: '服從團隊決定，配合隊友', scores: { pisces: 3, capricorn: 2, taurus: 1 } }
+    ]
+  },
+  {
+    icon: '💀',
+    question: '遇到超強的BOSS或敵人，你會怎麼做？',
+    options: [
+      { text: '直接正面挑戰！', scores: { aries: 3, leo: 2, scorpio: 1 } },
+      { text: '研究弱點，制定戰術', scores: { virgo: 3, aquarius: 2, gemini: 1 } },
+      { text: '練等後再來挑戰', scores: { taurus: 3, capricorn: 2, cancer: 1 } },
+      { text: '找攻略或請教別人', scores: { cancer: 3, pisces: 2, libra: 1 } }
+    ]
+  },
+  {
+    icon: '🏆',
+    question: '什麼樣的遊戲結局最吸引你？',
+    options: [
+      { text: '完美結局，全員生還', scores: { cancer: 3, libra: 2, pisces: 1 } },
+      { text: '史詩級的勝利與榮耀', scores: { leo: 3, aries: 2, sagittarius: 1 } },
+      { text: '出乎意料的反轉', scores: { scorpio: 3, aquarius: 2, gemini: 1 } },
+      { text: '開放式結局，讓人回味無窮', scores: { sagittarius: 3, aquarius: 2, pisces: 1 } }
+    ]
+  },
+  {
+    icon: '🎭',
+    question: '你喜歡在遊戲中嘗試不同的遊玩方式嗎？',
+    options: [
+      { text: '會！每次玩都想試新角色', scores: { gemini: 3, aquarius: 2, sagittarius: 1 } },
+      { text: '專精一個角色比較好玩', scores: { taurus: 3, scorpio: 2, capricorn: 1 } },
+      { text: '有時間會試試不同玩法', scores: { virgo: 3, leo: 2, aries: 1 } },
+      { text: '專心玩一款遊戲就好', scores: { cancer: 3, capricorn: 2, taurus: 1 } }
+    ]
+  },
+  {
+    icon: '⏰',
+    question: '你玩遊戲的時間分配通常是？',
+    options: [
+      { text: '有空就玩，玩到廢寢忘食', scores: { aries: 3, scorpio: 2, sagittarius: 1 } },
+      { text: '每天玩固定的時間', scores: { virgo: 3, taurus: 2, capricorn: 1 } },
+      { text: '週末或空閒時好好玩', scores: { libra: 3, cancer: 2, pisces: 1 } },
+      { text: '偶尔玩玩休閒小遊戲', scores: { gemini: 3, aquarius: 2, libra: 1 } }
+    ]
+  },
+  {
+    icon: '💬',
+    question: '你對遊戲中的社交互動態度是？',
+    options: [
+      { text: '熱衷認識新朋友/組公會', scores: { leo: 3, gemini: 2, sagittarius: 1 } },
+      { text: '只和認識的人一起玩', scores: { cancer: 3, taurus: 2, capricorn: 1 } },
+      { text: '偏好單機，不喜歡社交', scores: { scorpio: 3, virgo: 2, aquarius: 1 } },
+      { text: '需要時才會互動', scores: { pisces: 3, libra: 2, aries: 1 } }
+    ]
+  }
+];
+
+// === 星座結果資料 ===
+const zodiacResults = {
+  aries: {
+    icon: '♈',
+    title: '牡羊座遊俠',
+    subtitle: '🔥 熱血衝鋒型的玩家！',
+    desc: '你是那種喜歡衝在最前面的人！在遊戲中，你總是毫不猶豫地發起攻擊，享受速度快、刺激感強的戰鬥。你的領袖魅力讓隊友們願意跟隨你，但有時也要記得聽聽隊友的建議哦！',
+    games: ['動作遊戲', '競技遊戲', 'MOBA', '格鬥遊戲'],
+    color: '#ff6b6b'
+  },
+  taurus: {
+    icon: '♉',
+    title: '金牛座培育師',
+    subtitle: '💪 穩扎穩打的收藏達人！',
+    desc: '你對遊戲有著極強的忠誠度，一旦開始就會堅持到底。你喜歡慢慢累積實力，享受收集與培養的過程。遇到強敵不會慌張，總是能找到最穩妥的取勝方式。',
+    games: ['RPG', '農場遊戲', '經營模擬', '卡牌遊戲'],
+    color: '#51cf66'
+  },
+  gemini: {
+    icon: '♊',
+    title: '雙子座百變王',
+    subtitle: '🎭 靈活多變的游擊手！',
+    desc: '你討厭單一玩法，總是喜歡嘗試不同的角色和風格。在遊戲中，你是那種很難被對手猜透的玩家，時而進攻時而撤退，讓敵人完全無法掌握你的節奏！',
+    games: ['策略遊戲', '解謎遊戲', '派對遊戲', '所有類型'],
+    color: '#ffd43b'
+  },
+  cancer: {
+    icon: '♋',
+    title: '巨蟹座守護者',
+    subtitle: '🛡️ 默默守護的溫柔堡壘！',
+    desc: '你玩遊戲時非常重視安全感，喜歡和熟悉的隊友一起組隊。你是那種會為了保護隊友而犧牲自己的玩家，在遊戲中總是扮演最可靠的後盾。',
+    games: ['塔防遊戲', 'RPG', '合作遊戲', '模擬經營'],
+    color: '#74c0fc'
+  },
+  leo: {
+    icon: '♌',
+    title: '獅子座明星',
+    subtitle: '👑 天生的舞台焦點！',
+    desc: '你玩遊戲不只是為了自己，更是為了展現給大家看！你喜歡那些能讓你閃閃發光的遊戲，各種絢麗的效果和華麗的技能是你的最愛，當然也要搭配你的技術！',
+    games: ['MMORPG', '音樂遊戲', '競技遊戲', '創意遊戲'],
+    color: '#ffd43b'
+  },
+  virgo: {
+    icon: '♍',
+    title: '處女座策略家',
+    subtitle: '🧠 追求完美的計算大師！',
+    desc: '你不喜歡浪費任何資源，遊戲中總是能找到最高效的路徑。你會認真研究每一個系統，計算每一次行動的效益，是那種能讓隊友感到安心的策略型玩家。',
+    games: ['策略模擬', '建設遊戲', '策略RPG', '益智遊戲'],
+    color: '#69db7c'
+  },
+  libra: {
+    icon: '♎',
+    title: '天秤座和諧者',
+    subtitle: '⚖️ 享受過程的優雅玩家！',
+    desc: '你玩遊戲是為了享受愉悅的時光，不喜歡太過激烈的競爭。你喜歡美觀的畫面和舒適的節奏，是那種會停下來欣賞遊戲風景的浪漫主義者。',
+    games: ['解謎遊戲', '探索遊戲', '節奏遊戲', '視覺小說'],
+    color: '#ff8787'
+  },
+  scorpio: {
+    icon: '♏',
+    title: '天蠍座暗影刺客',
+    subtitle: '🗡️ 神秘莫測的隱蔽高手！',
+    desc: '你表面平靜，內心卻有著極強的好勝心。你喜歡那種能隱匿行蹤、突然出擊的角色，看到對手被你的華麗連招擊敗時，內心會有滿滿的成就感！',
+    games: ['潛行遊戲', '動作冒險', '卡牌對戰', '心理懸疑'],
+    color: '#9775fa'
+  },
+  sagittarius: {
+    icon: '♐',
+    title: '射手座探險家',
+    subtitle: '🏹 自由奔放的冒險玩家！',
+    desc: '你永遠充滿好奇心，總是想去看看地圖的邊界在哪裡！開放世界和自由探索是你的最愛，你會為了一個藏寶圖跑遍整張地圖，享受不確定的旅程！',
+    games: ['開放世界', '動作冒險', 'RPG', '荒野求生'],
+    color: '#f06595'
+  },
+  capricorn: {
+    icon: '♑',
+    title: '摩羯座征服者',
+    subtitle: '🏔️ 一步一腳印的實力派！',
+    desc: '你對遊戲有著明確的目標和規劃，不會被旁的事物分心。你是那種能夠長時間攻略同一款遊戲直到完全制霸的玩家，耐力和決心是你最大的武器。',
+    games: ['MMORPG', '放置遊戲', '農場遊戲', '卡牌收集'],
+    color: '#748ffc'
+  },
+  aquarius: {
+    icon: '♒',
+    title: '水瓶座創新者',
+    subtitle: '💫 與眾不同的自由靈魂！',
+    desc: '你不喜歡跟隨主流，總是想嘗試別人還沒發現的玩法。你是那種會用創意方式通關的玩家，即使攻略已經足夠，你也要找出屬於自己的獨特路線。',
+    games: ['沙盒遊戲', '模擬遊戲', 'RPG', '所有小眾類型'],
+    color: '#22b8cf'
+  },
+  pisces: {
+    icon: '♓',
+    title: '雙魚座夢想家',
+    subtitle: '🌊 沉浸式體驗的幻想旅人！',
+    desc: '你玩遊戲時非常容易被劇情打動，會真正融入遊戲世界中的情感。你是那種會為了悲傷的劇情而流淚的玩家，也是最會創造美好回憶的夥伴！',
+    games: ['視覺小說', 'RPG', '音樂遊戲', '心理探索'],
+    color: '#748ffc'
+  }
+};
+
+// === 遊戲狀態 ===
+let currentQuestion = 0;
+let scores = {};
+let selectedOptions = [];
+
+// === 初始化 ===
+function init() {
+  createStarfield();
+  loadQuestion();
+  Object.keys(zodiacResults).forEach(z => scores[z] = 0);
+}
+
+// === 建立星空背景 ===
+function createStarfield() {
+  const container = document.getElementById('starfield');
+  for (let i = 0; i < 100; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.opacity = Math.random() * 0.5 + 0.3;
+    container.appendChild(star);
+  }
+}
+
+// === 載入問題 ===
+function loadQuestion() {
+  const q = quizData[currentQuestion];
+  const progress = ((currentQuestion + 1) / quizData.length) * 100;
+
+  document.getElementById('currentQ').textContent = currentQuestion + 1;
+  document.getElementById('totalQ').textContent = quizData.length;
+  document.getElementById('progressPct').textContent = Math.round(progress) + '%';
+  document.getElementById('progressFill').style.width = progress + '%';
+  document.getElementById('zodiacIcon').textContent = q.icon;
+  document.getElementById('questionText').textContent = q.question;
+
+  const optionsContainer = document.getElementById('optionsContainer');
+  optionsContainer.innerHTML = '';
+
+  const letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option' + (selectedOptions[currentQuestion] === idx ? ' selected' : '');
+    btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span class="option-text">${opt.text}</span>`;
+    btn.onclick = () => selectOption(idx);
+    optionsContainer.appendChild(btn);
+  });
+
+  document.getElementById('quizSection').classList.add('fade-in');
+}
+
+// === 選擇選項 ===
+function selectOption(idx) {
+  selectedOptions[currentQuestion] = idx;
+
+  const q = quizData[currentQuestion];
+  const selectedScores = q.options[idx].scores;
+  Object.entries(selectedScores).forEach(([zodiac, score]) => {
+    scores[zodiac] = (scores[zodiac] || 0) + score;
+  });
+
+  const options = document.querySelectorAll('.option');
+  options.forEach((opt, i) => {
+    opt.classList.toggle('selected', i === idx);
+  });
+
+  setTimeout(() => {
+    if (currentQuestion < quizData.length - 1) {
+      currentQuestion++;
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  }, 400);
+}
+
+// === 顯示結果 ===
+function showResult() {
+  let maxZodiac = 'aries';
+  let maxScore = 0;
+  Object.entries(scores).forEach(([zodiac, score]) => {
+    if (score > maxScore) {
+      maxScore = score;
+      maxZodiac = zodiac;
+    }
+  });
+
+  const result = zodiacResults[maxZodiac];
+
+  document.getElementById('quizSection').style.display = 'none';
+  document.getElementById('progressContainer').style.display = 'none';
+
+  const resultSection = document.getElementById('resultSection');
+  resultSection.classList.add('active');
+  resultSection.classList.add('fade-in');
+
+  document.getElementById('resultZodiac').textContent = result.icon;
+  document.getElementById('resultTitle').textContent = result.title;
+  document.getElementById('resultSubtitle').textContent = result.subtitle;
+  document.getElementById('resultDesc').textContent = result.desc;
+
+  const matchItems = document.getElementById('matchItems');
+  matchItems.innerHTML = result.games.map(g => 
+    `<span class="match-item">${g}</span>`
+  ).join('');
+}
+
+// === 分享結果 ===
+function shareResult() {
+  const text = `我在「星座遊戲測驗」中被測出來是「${document.getElementById('resultTitle').textContent}」！\n\n🎮 你是哪個遊戲角色？\n👉 點連結測測看！`;
+
+  if (navigator.share) {
+    navigator.share({
+      title: '星座遊戲測驗',
+      text: text,
+      url: window.location.href
+    });
+  } else {
+    navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+      alert('已複製分享文字！');
+    });
+  }
+}
+
+// === 重新開始 ===
+function restartQuiz() {
+  currentQuestion = 0;
+  selectedOptions = [];
+  Object.keys(scores).forEach(z => scores[z] = 0);
+
+  document.getElementById('quizSection').style.display = 'block';
+  document.getElementById('progressContainer').style.display = 'block';
+  document.getElementById('resultSection').classList.remove('active');
+
+  loadQuestion();
+}
+
+// 啟動
+init();
+</script>
+</body>
+</html>

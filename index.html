@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ 星座命理平台 — 探索你的星象運命</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0a0a1a 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    /* 星空背景動畫 */
+    .starfield {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+    
+    /* 流星動畫 */
+    .meteor {
+      position: fixed;
+      width: 2px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, #fff, transparent);
+      animation: meteor 3s infinite;
+      opacity: 0;
+    }
+    @keyframes meteor {
+      0% { transform: translateY(-100px) rotate(45deg); opacity: 0; }
+      10% { opacity: 1; }
+      30% { opacity: 0; }
+      100% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+    }
+    
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* 導航列 */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      margin-bottom: 40px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #aaa;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    .nav-links .cta-btn {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: #fff !important;
+      font-weight: 700;
+    }
+    .nav-links .cta-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(240,147,251,0.4);
+    }
+    
+    /* 主視覺區 */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      margin-bottom: 50px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      color: #aaa;
+      margin-bottom: 40px;
+    }
+    
+    /* 幸運星座輪播 */
+    .lucky-carousel {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .lucky-carousel h2 {
+      font-size: 1.2rem;
+      color: #ffd43b;
+      margin-bottom: 20px;
+    }
+    .lucky-slider {
+      display: flex;
+      gap: 20px;
+      overflow: hidden;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .lucky-item {
+      background: rgba(255,255,255,0.08);
+      border-radius: 15px;
+      padding: 20px 30px;
+      min-width: 120px;
+      transition: all 0.3s;
+    }
+    .lucky-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+    .lucky-item .icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .lucky-item .name {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .lucky-item .rank {
+      font-size: 0.85rem;
+      color: #ffd43b;
+      margin-top: 5px;
+    }
+    
+    /* CTA 按鈕區 */
+    .cta-section {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+    .cta-btn-large {
+      padding: 18px 40px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cta-primary {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(240,87,108,0.3);
+    }
+    .cta-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(240,87,108,0.4);
+    }
+    .cta-secondary {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .cta-secondary:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.4);
+    }
+    
+    /* 功能卡片區 */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,0.3);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .feature-card p {
+      color: #888;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .feature-card .tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: #fff;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-top: 15px;
+    }
+    .feature-card .tag.hot {
+      background: linear-gradient(135deg, #ff6b6b, #ffd43b);
+    }
+    .feature-card .tag.new {
+      background: linear-gradient(135deg, #51cf66, #22b8cf);
+    }
+    
+    /* 星座展示區 */
+    .zodiac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 15px;
+      margin: 40px 0;
+    }
+    .zodiac-item {
+      text-align: center;
+      padding: 20px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 15px;
+      transition: all 0.3s;
+    }
+    .zodiac-item:hover {
+      background: rgba(255,255,255,0.08);
+      transform: scale(1.05);
+    }
+    .zodiac-item .icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .zodiac-item .name {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+    
+    /* 會員訂閱區 */
+    .subscribe-section {
+      background: linear-gradient(135deg, rgba(240,147,251,0.1), rgba(79,172,254,0.1));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 50px;
+      text-align: center;
+    }
+    .subscribe-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+    .subscribe-section p {
+      color: #aaa;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+    }
+    .subscribe-form {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .subscribe-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 15px 25px;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .subscribe-form input::placeholder {
+      color: #666;
+    }
+    .subscribe-form input:focus {
+      border-color: #f093fb;
+      background: rgba(255,255,255,0.1);
+    }
+    .subscribe-form button {
+      padding: 15px 35px;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+    .subscribe-form button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(240,147,251,0.4);
+    }
+    .subscribe-note {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 15px;
+    }
+    .subscribe-success {
+      color: #51cf66;
+      font-size: 1.1rem;
+      padding: 20px;
+      display: none;
+    }
+    
+    /* 聯盟行銷區 */
+    .affiliate-section {
+      margin-bottom: 50px;
+    }
+    .affiliate-section h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, #ffd43b, #f06595);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .affiliate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .affiliate-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 25px;
+      transition: all 0.3s;
+    }
+    .affiliate-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,215,0,0.3);
+      box-shadow: 0 15px 40px rgba(255,215,0,0.1);
+    }
+    .affiliate-card .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffd43b, #f06595);
+      color: #000;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .affiliate-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .affiliate-card p {
+      color: #888;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    .affiliate-card .price {
+      color: #ffd43b;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .affiliate-card .commission {
+      color: #51cf66;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+    .affiliate-btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #ffd43b, #f06595);
+      color: #000;
+      font-weight: 700;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+    .affiliate-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(255,215,0,0.3);
+    }
+    
+    /* 底部版權 */
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    .footer a {
+      color: #aaa;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: #fff;
+    }
+    
+    /* 響應式 */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .nav-links { gap: 5px; }
+      .nav-links a { padding: 8px 15px; font-size: 0.85rem; }
+      .lucky-item { min-width: 100px; padding: 15px 20px; }
+      .cta-btn-large { padding: 15px 30px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 星空背景 -->
+  <div class="starfield" id="starfield"></div>
+  
+  <!-- 流星效果 -->
+  <div class="meteor" style="top: 10%; left: 20%; animation-delay: 0s;"></div>
+  <div class="meteor" style="top: 5%; left: 60%; animation-delay: 1.5s;"></div>
+  <div class="meteor" style="top: 15%; left: 80%; animation-delay: 3s;"></div>
+
+  <div class="container">
+    <!-- 導航列 -->
+    <nav class="navbar">
+      <div class="logo">✨ 星座命理</div>
+      <div class="nav-links">
+        <a href="index.html" class="active">首頁</a>
+        <a href="natal.html">命盤查詢</a>
+        <a href="compatibility.html">星座配對</a>
+        <a href="horoscope.html">星座運勢</a>
+        <a href="quiz.html">遊戲測驗</a>
+        <a href="knowledge.html">星座知識</a>
+        <a href="#subscribe" class="cta-btn">訂閱通知</a>
+      </div>
+    </nav>
+
+    <!-- 主視覺區 -->
+    <section class="hero">
+      <h1>探索你的星象運命</h1>
+      <p>專業星座命理平台 | 遊戲測驗 | 流量變現</p>
+      
+      <!-- 十二星座展示 -->
+      <div class="zodiac-grid" id="zodiacGrid"></div>
+    </section>
+
+    <!-- 幸運星座輪播 -->
+    <section class="lucky-carousel">
+      <h2>🌟 今日幸運星座 TOP 3</h2>
+      <div class="lucky-slider" id="luckySlider"></div>
+    </section>
+
+    <!-- CTA 按鈕區 -->
+    <section class="cta-section">
+      <a href="natal.html" class="cta-btn-large cta-primary">🪐 查詢命盤</a>
+      <a href="compatibility.html" class="cta-btn-large cta-secondary">💕 愛情合盤</a>
+      <a href="quiz.html" class="cta-btn-large cta-secondary">🎮 遊戲測驗</a>
+    </section>
+
+    <!-- 功能卡片區 -->
+    <section class="features">
+      <div class="feature-card" onclick="location.href='natal.html'">
+        <div class="feature-icon">🪐</div>
+        <h3>本命盤查詢</h3>
+        <p>輸入生日時間地點，生成專業星盤。查看太陽、月亮、上升星座及十大行星位置。</p>
+        <span class="tag hot">熱門功能</span>
+      </div>
+      
+      <div class="feature-card" onclick="location.href='compatibility.html'">
+        <div class="feature-icon">💕</div>
+        <h3>愛情合盤分析</h3>
+        <p>輸入兩人出生資料，分析星座契合度、相處模式與未來發展建議。</p>
+        <span class="tag hot">熱門功能</span>
+      </div>
+      
+      <div class="feature-card" onclick="location.href='horoscope.html'">
+        <div class="feature-icon">📅</div>
+        <h3>星座每日運勢</h3>
+        <p>提供12星座今日/明日/本週/本月運勢分析，包括愛情、事業、財運提示。</p>
+        <span class="tag">每日更新</span>
+      </div>
+      
+      <div class="feature-card" onclick="location.href='quiz.html'">
+        <div class="feature-icon">🎮</div>
+        <h3>星座遊戲測驗</h3>
+        <p>透過有趣的心理測驗，找出你內心的星座本質。發現你的遊戲人格！</p>
+        <span class="tag new">新功能</span>
+      </div>
+      
+      <div class="feature-card" onclick="location.href='knowledge.html'">
+        <div class="feature-icon">📚</div>
+        <h3>星座知識庫</h3>
+        <p>深入了解12星座的性格特質、幸運物、幸運色、適合職業等完整資訊。</p>
+        <span class="tag">深入學習</span>
+      </div>
+      
+      <div class="feature-card" onclick="location.href='#affiliate'">
+        <div class="feature-icon">🤝</div>
+        <h3>聯盟行銷</h3>
+        <p>推廣連結賺取佣金。分享星座內容賺取額外收入，流量變現最佳工具。</p>
+        <span class="tag">立即加入</span>
+      </div>
+    </section>
+
+    <!-- 會員訂閱區 -->
+    <section class="subscribe-section" id="subscribe">
+      <h2>📬 訂閱每日星座運勢</h2>
+      <p>輸入 Email，每日收到精選星座運勢預測</p>
+      <form class="subscribe-form" id="subscribeForm">
+        <input type="email" placeholder="輸入你的 Email" required id="emailInput">
+        <button type="submit">立即訂閱</button>
+      </form>
+      <p class="subscribe-note">🔒 我們重視隱私，不會發送垃圾郵件。你可以隨時取消訂閱。</p>
+      <div class="subscribe-success" id="subscribeSuccess">
+        ✅ 訂閱成功！感謝你的加入，我們會每天發送星座運勢到你的信箱。
+      </div>
+    </section>
+
+    <!-- 聯盟行銷區 -->
+    <section class="affiliate-section" id="affiliate">
+      <h2>💎 推薦商品與課程</h2>
+      <div class="affiliate-grid">
+        <div class="affiliate-card">
+          <span class="badge">熱銷課程</span>
+          <h3>星座命理入門線上課</h3>
+          <p>從零開始學習占星術，了解行星、宮位、相位的奧秘。</p>
+          <div class="price">NT$2,980</div>
+          <div class="commission">🎁 推廣佣金 30% (約 NT$894)</div>
+          <a href="#" class="affiliate-btn">查看詳情</a>
+        </div>
+        
+        <div class="affiliate-card">
+          <span class="badge">能量水晶</span>
+          <h3>星座守護水晶手環</h3>
+          <p>根據你的太陽星座挑選專屬水晶，帶來正能量與好運。</p>
+          <div class="price">NT$1,280</div>
+          <div class="commission">🎁 推廣佣金 25% (約 NT$320)</div>
+          <a href="#" class="affiliate-btn">查看詳情</a>
+        </div>
+        
+        <div class="affiliate-card">
+          <span class="badge">占星工具</span>
+          <h3>專業占星軟體一年訂閱</h3>
+          <p>專業占星師推薦工具，支援本命盤、合盤、推運分析。</p>
+          <div class="price">NT$3,600/年</div>
+          <div class="commission">🎁 推廣佣金 40% (約 NT$1,440)</div>
+          <a href="#" class="affiliate-btn">查看詳情</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="footer">
+      <p>© 2024 星座命理平台 | <a href="#subscribe">訂閱電子報</a> | <a href="#affiliate">聯盟行銷</a></p>
+      <p>流量變現 · 聯盟行銷 · 星座內容創作</p>
+    </footer>
+  </div>
+
+  <script>
+    // 十二星座資料
+    const zodiacData = [
+      { icon: '♈', name: '牡羊座', symbol: 'aries', color: '#ff6b6b' },
+      { icon: '♉', name: '金牛座', symbol: 'taurus', color: '#51cf66' },
+      { icon: '♊', name: '雙子座', symbol: 'gemini', color: '#ffd43b' },
+      { icon: '♋', name: '巨蟹座', symbol: 'cancer', color: '#74c0fc' },
+      { icon: '♌', name: '獅子座', symbol: 'leo', color: '#ffd43b' },
+      { icon: '♍', name: '處女座', symbol: 'virgo', color: '#69db7c' },
+      { icon: '♎', name: '天秤座', symbol: 'libra', color: '#ff8787' },
+      { icon: '♏', name: '天蠍座', symbol: 'scorpio', color: '#9775fa' },
+      { icon: '♐', name: '射手座', symbol: 'sagittarius', color: '#f06595' },
+      { icon: '♑', name: '摩羯座', symbol: 'capricorn', color: '#748ffc' },
+      { icon: '♒', name: '水瓶座', symbol: 'aquarius', color: '#22b8cf' },
+      { icon: '♓', name: '雙魚座', symbol: 'pisces', color: '#748ffc' }
+    ];
+
+    // 今日幸運星座（基於日期生成，模擬數據）
+    function getTodayLucky() {
+      const today = new Date();
+      const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+      const luckyOrder = [];
+      const shuffled = [...zodiacData];
+      // 使用日期作為 seed 產生固定順序
+      for (let i = 0; i < zodiacData.length; i++) {
+        const idx = (dayOfYear + i * 7) % shuffled.length;
+        luckyOrder.push(shuffled.splice(idx, 1)[0]);
+      }
+      return luckyOrder;
+    }
+
+    // 建立星空
+    function createStarfield() {
+      const container = document.getElementById('starfield');
+      for (let i = 0; i < 150; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.opacity = Math.random() * 0.5 + 0.3;
+        container.appendChild(star);
+      }
+    }
+
+    // 建立星座展示
+    function createZodiacGrid() {
+      const grid = document.getElementById('zodiacGrid');
+      zodiacData.forEach(z => {
+        const item = document.createElement('div');
+        item.className = 'zodiac-item';
+        item.innerHTML = `
+          <div class="icon">${z.icon}</div>
+          <div class="name">${z.name}</div>
+        `;
+        item.style.cursor = 'pointer';
+        item.onclick = () => location.href = `horoscope.html?zodiac=${z.symbol}`;
+        grid.appendChild(item);
+      });
+    }
+
+    // 建立幸運星座輪播
+    function createLuckySlider() {
+      const slider = document.getElementById('luckySlider');
+      const luckyList = getTodayLucky().slice(0, 3);
+      const ranks = ['第一名', '第二名', '第三名'];
+      
+      luckyList.forEach((z, i) => {
+        const item = document.createElement('div');
+        item.className = 'lucky-item';
+        item.innerHTML = `
+          <div class="icon">${z.icon}</div>
+          <div class="name">${z.name}</div>
+          <div class="rank">${ranks[i]}</div>
+        `;
+        item.style.border = `2px solid ${z.color}`;
+        item.style.boxShadow = `0 5px 20px ${z.color}33`;
+        item.onclick = () => location.href = `horoscope.html?zodiac=${z.symbol}`;
+        item.style.cursor = 'pointer';
+        slider.appendChild(item);
+      });
+    }
+
+    // 訂閱表單處理
+    document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value;
+      // 儲存到 localStorage（實際應用需後端）
+      const subscribers = JSON.parse(localStorage.getItem('zodiacSubscribers') || '[]');
+      if (!subscribers.includes(email)) {
+        subscribers.push({ email, zodiac: null, subscribedAt: new Date().toISOString() });
+        localStorage.setItem('zodiacSubscribers', JSON.stringify(subscribers));
+      }
+      document.getElementById('subscribeForm').style.display = 'none';
+      document.getElementById('subscribeSuccess').style.display = 'block';
+    });
+
+    // 初始化
+    createStarfield();
+    createZodiacGrid();
+    createLuckySlider();
+  </script>
+</body>
+</html>

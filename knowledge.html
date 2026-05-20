@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 星座知識 — 深入了解12星座</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Noto Sans TC', sans-serif; background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0a0a1a 100%); color: #fff; min-height: 100vh; }
+    .starfield { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .star { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: twinkle 3s infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; transform: scale(1.5); } }
+    .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 20px; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; margin-bottom: 30px; }
+    .logo { font-size: 1.3rem; font-weight: 900; background: linear-gradient(135deg, #f093fb, #f5576c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links a { color: #888; text-decoration: none; padding: 8px 15px; font-size: 0.9rem; border-radius: 20px; transition: all 0.3s; }
+    .nav-links a:hover { color: #fff; }
+    .page-title { text-align: center; margin-bottom: 30px; }
+    .page-title h1 { font-size: 2rem; font-weight: 900; background: linear-gradient(135deg, #f093fb, #f5576c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+    .page-title p { color: #888; }
+    
+    /* 搜尋列 */
+    .search-box { max-width: 500px; margin: 0 auto 30px; position: relative; }
+    .search-box input { width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 25px; padding: 15px 25px; color: #fff; font-size: 1rem; }
+    .search-box input:focus { outline: none; border-color: #f093fb; }
+    .search-box input::placeholder { color: #666; }
+    
+    /* 篩選標籤 */
+    .filter-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .filter-tag { padding: 8px 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; cursor: pointer; transition: all 0.3s; font-size: 0.9rem; color: #888; }
+    .filter-tag:hover, .filter-tag.active { background: linear-gradient(135deg, rgba(240,147,251,0.3), rgba(245,87,108,0.3)); border-color: #f093fb; color: #fff; }
+    
+    /* 星座卡片網格 */
+    .zodiac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+    
+    /* 星座詳細卡片 */
+    .zodiac-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; transition: all 0.3s; }
+    .zodiac-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.3); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+    
+    .card-header { padding: 25px; display: flex; align-items: center; gap: 20px; cursor: pointer; }
+    .zodiac-icon { font-size: 3.5rem; }
+    .zodiac-info h3 { font-size: 1.4rem; font-weight: 900; margin-bottom: 5px; }
+    .zodiac-dates { color: #888; font-size: 0.9rem; }
+    
+    .card-body { padding: 0 25px 25px; display: none; }
+    .zodiac-card.expanded .card-body { display: block; }
+    
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+    .detail-item { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; }
+    .detail-item .label { font-size: 0.8rem; color: #888; margin-bottom: 5px; }
+    .detail-item .value { font-size: 1rem; font-weight: 700; }
+    
+    .traits { margin-bottom: 20px; }
+    .traits h4 { font-size: 1rem; margin-bottom: 12px; color: #f093fb; }
+    .trait-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .trait-tag { background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 15px; font-size: 0.85rem; }
+    
+    .description { color: #ccc; line-height: 1.8; font-size: 0.95rem; margin-bottom: 20px; }
+    
+    .career-section h4 { font-size: 1rem; margin-bottom: 12px; color: #f093fb; }
+    .career-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .career-tag { background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 15px; font-size: 0.85rem; }
+    
+    .expand-icon { margin-left: auto; font-size: 1.5rem; color: #888; transition: transform 0.3s; }
+    .zodiac-card.expanded .expand-icon { transform: rotate(180deg); }
+    
+    /* 底部 */
+    .footer { text-align: center; padding: 40px 0; color: #666; font-size: 0.9rem; }
+    
+    @media (max-width: 768px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .zodiac-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="starfield" id="starfield"></div>
+  
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">✨ 星座命理</div>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="natal.html">命盤查詢</a>
+        <a href="compatibility.html">星座配對</a>
+        <a href="horoscope.html">星座運勢</a>
+        <a href="quiz.html">遊戲測驗</a>
+        <a href="knowledge.html" class="active">星座知識</a>
+      </div>
+    </nav>
+
+    <div class="page-title">
+      <h1>📚 星座知識庫</h1>
+      <p>深入了解12星座的性格特質、幸運物與適合職業</p>
+    </div>
+
+    <!-- 搜尋框 -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="搜尋星座名稱..." oninput="filterZodiac()">
+    </div>
+
+    <!-- 元素篩選 -->
+    <div class="filter-tags">
+      <div class="filter-tag active" data-filter="all" onclick="filterByElement('all')">全部</div>
+      <div class="filter-tag" data-filter="火" onclick="filterByElement('火')">🔥 火象</div>
+      <div class="filter-tag" data-filter="土" onclick="filterByElement('土')">🌍 土象</div>
+      <div class="filter-tag" data-filter="風" onclick="filterByElement('風')">💨 風象</div>
+      <div class="filter-tag" data-filter="水" onclick="filterByElement('水')">💧 水象</div>
+    </div>
+
+    <!-- 星座網格 -->
+    <div class="zodiac-grid" id="zodiacGrid"></div>
+    
+    <div class="footer">
+      <p>© 2024 星座命理平台 | 使用繁體中文與英文</p>
+    </div>
+  </div>
+
+<script>
+const zodiacData = [
+  {
+    symbol: 'aries', icon: '♈', name: '牡羊座', dates: '3/21 - 4/19',
+    element: '火', ruler: '火星',
+    traits: ['勇敢', '積極', '熱情', '直接', '冒險', '領導'],
+    career: ['創業', '運動員', '業務', '軍警', '領袖'],
+    desc: '牡羊座是黃道第一個星座，代表的新的開始。他們充滿活力與衝勁，喜歡擔任領導者，不喜歡被別人支配。牡羊座的人直率、誠實，但有時可能顯得過於急躁或缺乏耐心。'
+  },
+  {
+    symbol: 'taurus', icon: '♉', name: '金牛座', dates: '4/20 - 5/20',
+    element: '土', ruler: '金星',
+    traits: ['穩重', '務實', '忠誠', '耐心', '固執', '藝術'],
+    career: ['金融', '建築', '藝術', '珠寶', '農業'],
+    desc: '金牛座的人腳踏實地，重視安全感和穩定。他們對美學和藝術有獨特的欣賞能力，喜歡美食和舒適的環境。金牛座的人很有耐心，但有時可能過於固執。'
+  },
+  {
+    symbol: 'gemini', icon: '♊', name: '雙子座', dates: '5/21 - 6/21',
+    element: '風', ruler: '水星',
+    traits: ['靈活', '好奇', '多變', '機智', '社交', '適應'],
+    career: ['寫作', '媒體', '業務', '教育', '交通'],
+    desc: '雙子座的人思維敏捷，好奇心旺盛，喜歡接觸新事物。他們善於溝通，表達能力強，但有時可能顯得有些不夠專一或容易分心。'
+  },
+  {
+    symbol: 'cancer', icon: '♋', name: '巨蟹座', dates: '6/22 - 7/22',
+    element: '水', ruler: '月亮',
+    traits: ['溫柔', '敏感', '體貼', '保護', '戀家', '直覺'],
+    career: ['醫療', '教育', '餐飲', '社會工作', '服務業'],
+    desc: '巨蟹座的人情感豐富，非常重視家庭和親情。他們直覺敏銳，善於照顧他人，但有時可能過於情緒化或過度保護自己在意的人。'
+  },
+  {
+    symbol: 'leo', icon: '♌', name: '獅子座', dates: '7/23 - 8/22',
+    element: '火', ruler: '太陽',
+    traits: ['自信', '熱情', '慷慨', '戲劇', '創造', '領導'],
+    career: ['表演', '娛樂', '管理', '創意', '行銷'],
+    desc: '獅子座的人天生具有領導魅力，喜歡成為注意力的中心。他們慷慨大方，喜歡照顧朋友，但有時可能顯得有些傲慢或需要過多的讚美。'
+  },
+  {
+    symbol: 'virgo', icon: '♍', name: '處女座', dates: '8/23 - 9/22',
+    element: '土', ruler: '水星',
+    traits: ['完美', '分析', '務實', '謙虛', '細心', '效率'],
+    career: ['醫療', '教育', '會計', '程式', '編輯'],
+    desc: '處女座的人注重細節，善於分析和解決問題。他們追求完美，工作態度嚴謹，但有時可能過度批判或過度擔憂。'
+  },
+  {
+    symbol: 'libra', icon: '♎', name: '天秤座', dates: '9/23 - 10/23',
+    element: '風', ruler: '金星',
+    traits: ['和諧', '優雅', '公平', '外交', '審美', '猶豫'],
+    career: ['法律', '外交', '藝術', '設計', '調解'],
+    desc: '天秤座的人重視和諧與平衡，善於社交和協調。他們有高度的美學意識，喜歡美麗的事物，但有時可能過於猶豫不決或在意他人的看法。'
+  },
+  {
+    symbol: 'scorpio', icon: '♏', name: '天蠍座', dates: '10/24 - 11/22',
+    element: '水', ruler: '冥王星',
+    traits: ['神秘', '熱情', '執著', '洞察', '保護', '深沉'],
+    career: ['研究', '心理', '偵探', '醫療', '金融'],
+    desc: '天蠍座的人深沉神秘，情感強烈而深刻。他們洞察力強，意志堅定，對目標執著追求，但有時可能顯得過度控制或報復心強。'
+  },
+  {
+    symbol: 'sagittarius', icon: '♐', name: '射手座', dates: '11/23 - 12/21',
+    element: '火', ruler: '木星',
+    traits: ['自由', '樂觀', '冒險', '誠實', '直率', '好奇'],
+    career: ['旅遊', '教育', '出版', '探險', '運動'],
+    desc: '射手座的人熱愛自由，喜歡探索未知的世界。他們樂觀開朗，誠實直率，對生活充滿熱情，但有時可能顯得過於直言不諱或缺乏耐心。'
+  },
+  {
+    symbol: 'capricorn', icon: '♑', name: '摩羯座', dates: '12/22 - 1/19',
+    element: '土', ruler: '土星',
+    traits: ['野心', '務實', '紀律', '責任', '耐心', '傳統'],
+    career: ['政治', '企業', '工程', '管理', '法律'],
+    desc: '摩羯座的人有著強烈的責任感和野心，願意通過努力工作來達成目標。他們腳踏實地，有耐心，但有時可能顯得過於嚴肅或保守。'
+  },
+  {
+    symbol: 'aquarius', icon: '♒', name: '水瓶座', dates: '1/20 - 2/18',
+    element: '風', ruler: '天王星',
+    traits: ['獨立', '創新', '人道', '自由', '理性', '獨特'],
+    career: ['科技', '發明', '社會運動', '人道', '航空'],
+    desc: '水瓶座的人思想前衛，重視個人自由和獨立。他們富有創造力和人道主義精神，喜歡挑戰傳統，但有時可能顯得過於特立獨行或情感疏離。'
+  },
+  {
+    symbol: 'pisces', icon: '♓', name: '雙魚座', dates: '2/19 - 3/20',
+    element: '水', ruler: '海王星',
+    traits: ['浪漫', '直覺', '敏感', '藝術', '同理', '夢想'],
+    career: ['藝術', '音樂', '電影', '心理', '靈性'],
+    desc: '雙魚座的人富有想像力和同理心，對藝術和靈性有著深厚的興趣。他們敏感而浪漫，但有時可能過於逃避現實或過度理想主義。'
+  }
+];
+
+let currentFilter = 'all';
+
+function createStarfield() {
+  const container = document.getElementById('starfield');
+  for (let i = 0; i < 100; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    container.appendChild(star);
+  }
+}
+
+function renderZodiac(data) {
+  const grid = document.getElementById('zodiacGrid');
+  grid.innerHTML = '';
+  
+  data.forEach(z => {
+    const card = document.createElement('div');
+    card.className = 'zodiac-card';
+    card.dataset.element = z.element;
+    card.dataset.name = z.name;
+    
+    card.innerHTML = `
+      <div class="card-header" onclick="toggleCard(this.parentElement)">
+        <div class="zodiac-icon">${z.icon}</div>
+        <div class="zodiac-info">
+          <h3>${z.name}</h3>
+          <div class="zodiac-dates">${z.dates}</div>
+        </div>
+        <div class="expand-icon">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="label">守護星</div>
+            <div class="value">${z.ruler}</div>
+          </div>
+          <div class="detail-item">
+            <div class="label">元素</div>
+            <div class="value">${z.element}象星座</div>
+          </div>
+        </div>
+        
+        <div class="traits">
+          <h4>✨ 性格特質</h4>
+          <div class="trait-tags">
+            ${z.traits.map(t => `<span class="trait-tag">${t}</span>`).join('')}
+          </div>
+        </div>
+        
+        <p class="description">${z.desc}</p>
+        
+        <div class="career-section">
+          <h4>💼 適合職業</h4>
+          <div class="career-tags">
+            ${z.career.map(c => `<span class="career-tag">${c}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+    
+    grid.appendChild(card);
+  });
+}
+
+function toggleCard(card) {
+  card.classList.toggle('expanded');
+}
+
+function filterByElement(element) {
+  currentFilter = element;
+  document.querySelectorAll('.filter-tag').forEach(tag => {
+    tag.classList.toggle('active', tag.dataset.filter === element);
+  });
+  
+  let filtered = zodiacData;
+  if (element !== 'all') {
+    filtered = zodiacData.filter(z => z.element === element);
+  }
+  
+  const searchText = document.getElementById('searchInput').value.toLowerCase();
+  if (searchText) {
+    filtered = filtered.filter(z => z.name.toLowerCase().includes(searchText));
+  }
+  
+  renderZodiac(filtered);
+}
+
+function filterZodiac() {
+  const searchText = document.getElementById('searchInput').value.toLowerCase();
+  let filtered = zodiacData;
+  
+  if (currentFilter !== 'all') {
+    filtered = filtered.filter(z => z.element === currentFilter);
+  }
+  
+  if (searchText) {
+    filtered = filtered.filter(z => z.name.toLowerCase().includes(searchText));
+  }
+  
+  renderZodiac(filtered);
+}
+
+// Initialize
+createStarfield();
+renderZodiac(zodiacData);
+</script>
+</body>
+</html>
