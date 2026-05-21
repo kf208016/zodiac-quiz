@@ -139,6 +139,163 @@
       color: #ffd43b;
       margin-bottom: 20px;
     }
+
+    /* 今日開運顏色 */
+    .lucky-color-section {
+      background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(168,85,247,0.15));
+      border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .lucky-color-section h2 {
+      font-size: 1.2rem;
+      color: #ffd43b;
+      margin-bottom: 20px;
+    }
+    .lucky-color-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .lucky-color-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+    .lucky-zodiac-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 14px;
+      border: 2px solid;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: rgba(255,255,255,0.05);
+      min-width: 60px;
+    }
+    .lucky-zodiac-btn:hover {
+      transform: scale(1.1);
+    }
+    .lucky-zodiac-btn.selected {
+      transform: scale(1.1);
+    }
+    .lucky-zodiac-icon {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+    .lucky-zodiac-name {
+      font-size: 0.75rem;
+      color: #ccc;
+    }
+    .lucky-color-result {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .lucky-color-swatch {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+    .lucky-color-info {
+      text-align: left;
+      max-width: 400px;
+    }
+    .lucky-color-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffd43b, #f093fb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lucky-color-desc {
+      color: #bbb;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .lucky-color-hint {
+      color: #888;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+    
+    /* 今日星座運勢 */
+    .today-horoscope {
+      background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(255,107,107,0.15));
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+    .today-horoscope h2 {
+      font-size: 1.2rem;
+      color: #a855f7;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .horoscope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+    }
+    .horoscope-item {
+      background: rgba(0,0,0,0.3);
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .horoscope-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(168,85,247,0.5);
+      box-shadow: 0 5px 20px rgba(168,85,247,0.2);
+    }
+    .horoscope-item .icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .horoscope-item .name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .horoscope-item .score {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffd43b;
+    }
+    .horoscope-item .status {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 3px;
+    }
+    .horoscope-item .mini-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .horoscope-item .mini-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    
     .lucky-slider {
       display: flex;
       gap: 20px;
@@ -365,6 +522,7 @@
     
     /* 聯盟行銷區 */
     .affiliate-section {
+      display: none;
       margin-bottom: 50px;
     }
     .affiliate-section h2 {
@@ -455,6 +613,33 @@
       color: #fff;
     }
     
+    /* 語言切換 */
+    .lang-toggle {
+      display: flex;
+      gap: 5px;
+      margin-left: 15px;
+    }
+    .lang-btn {
+      padding: 5px 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 15px;
+      background: transparent;
+      color: #aaa;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: inherit;
+      transition: all 0.3s;
+    }
+    .lang-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: #fff;
+      border-color: transparent;
+    }
+
     /* 響應式 */
     @media (max-width: 768px) {
       .hero h1 { font-size: 2rem; }
@@ -462,6 +647,8 @@
       .nav-links a { padding: 8px 15px; font-size: 0.85rem; }
       .lucky-item { min-width: 100px; padding: 15px 20px; }
       .cta-btn-large { padding: 15px 30px; font-size: 1rem; }
+      .lang-toggle { margin-left: 5px; }
+      .lang-btn { padding: 5px 8px; font-size: 0.75rem; }
     }
   </style>
 </head>
@@ -477,22 +664,27 @@
   <div class="container">
     <!-- 導航列 -->
     <nav class="navbar">
-      <div class="logo">✨ 星座命理</div>
+      <div class="logo">✨ <span data-i18n="nav_home_brand">星座命理</span></div>
       <div class="nav-links">
-        <a href="index.html" class="active">首頁</a>
-        <a href="natal.html">命盤查詢</a>
-        <a href="compatibility.html">星座配對</a>
-        <a href="horoscope.html">星座運勢</a>
-        <a href="quiz.html">遊戲測驗</a>
-        <a href="knowledge.html">星座知識</a>
-        <a href="#subscribe" class="cta-btn">訂閱通知</a>
+        <a href="index.html" class="active" data-i18n="nav_home">首頁</a>
+        <a href="natal.html" data-i18n="nav_natal">命盤查詢</a>
+        <a href="compatibility.html" data-i18n="nav_compat">星座配對</a>
+        <a href="horoscope.html" data-i18n="nav_horo">星座運勢</a>
+        <a href="quiz.html" data-i18n="nav_quiz">遊戲測驗</a>
+        <a href="knowledge.html" data-i18n="nav_knowledge">星座知識</a>
+        <a href="blocks.html" data-i18n="nav_blocks">方塊遊戲</a>
+        <a href="#subscribe" class="cta-btn" data-i18n="nav_subscribe">訂閱通知</a>
+        <div class="lang-toggle">
+          <button class="lang-btn" data-lang="zh-TW" onclick="setLanguage('zh-TW')">繁</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        </div>
       </div>
     </nav>
 
     <!-- 主視覺區 -->
     <section class="hero">
-      <h1>探索你的星象運命</h1>
-      <p>專業星座命理平台 | 遊戲測驗 | 流量變現</p>
+      <h1 data-i18n="hero_title">探索你的星象運命</h1>
+      <p data-i18n="hero_subtitle">專業星座命理平台 | 遊戲測驗 | 流量變現</p>
       
       <!-- 十二星座展示 -->
       <div class="zodiac-grid" id="zodiacGrid"></div>
@@ -500,117 +692,144 @@
 
     <!-- 幸運星座輪播 -->
     <section class="lucky-carousel">
-      <h2>🌟 今日幸運星座 TOP 3</h2>
+      <h2 data-i18n="lucky_title">🌟 今日幸運星座 TOP 3</h2>
       <div class="lucky-slider" id="luckySlider"></div>
+    </section>
+
+    <!-- 今日開運顏色 -->
+    <section class="lucky-color-section" id="luckyColorSection">
+      <h2 data-i18n="lucky_color_title">🎨 今日開運顏色</h2>
+      <div class="lucky-color-content" id="luckyColorContent"></div>
+    </section>
+
+    <!-- 今日星座運勢 -->
+    <section class="today-horoscope">
+      <h2 data-i18n="today_horoscope_title">📅 今日星座運勢</h2>
+      <div class="horoscope-grid" id="horoscopeGrid"></div>
     </section>
 
     <!-- CTA 按鈕區 -->
     <section class="cta-section">
-      <a href="natal.html" class="cta-btn-large cta-primary">🪐 查詢命盤</a>
-      <a href="compatibility.html" class="cta-btn-large cta-secondary">💕 愛情合盤</a>
-      <a href="quiz.html" class="cta-btn-large cta-secondary">🎮 遊戲測驗</a>
+      <a href="natal.html" class="cta-btn-large cta-primary" data-i18n="cta_natal">🪐 查詢命盤</a>
+      <a href="compatibility.html" class="cta-btn-large cta-secondary" data-i18n="cta_compat">💕 愛情合盤</a>
+      <a href="quiz.html" class="cta-btn-large cta-secondary" data-i18n="cta_quiz">🎮 遊戲測驗</a>
     </section>
 
     <!-- 功能卡片區 -->
     <section class="features">
       <div class="feature-card" onclick="location.href='natal.html'">
         <div class="feature-icon">🪐</div>
-        <h3>本命盤查詢</h3>
-        <p>輸入生日時間地點，生成專業星盤。查看太陽、月亮、上升星座及十大行星位置。</p>
-        <span class="tag hot">熱門功能</span>
+        <h3 data-i18n="feature_natal_title">本命盤查詢</h3>
+        <p data-i18n="feature_natal_desc">輸入生日時間地點，生成專業星盤。查看太陽、月亮、上升星座及十大行星位置。</p>
+        <span class="tag hot" data-i18n="tag_hot">熱門功能</span>
       </div>
       
       <div class="feature-card" onclick="location.href='compatibility.html'">
         <div class="feature-icon">💕</div>
-        <h3>愛情合盤分析</h3>
-        <p>輸入兩人出生資料，分析星座契合度、相處模式與未來發展建議。</p>
-        <span class="tag hot">熱門功能</span>
+        <h3 data-i18n="feature_compat_title">愛情合盤分析</h3>
+        <p data-i18n="feature_compat_desc">輸入兩人出生資料，分析星座契合度、相處模式與未來發展建議。</p>
+        <span class="tag hot" data-i18n="tag_hot">熱門功能</span>
       </div>
       
       <div class="feature-card" onclick="location.href='horoscope.html'">
         <div class="feature-icon">📅</div>
-        <h3>星座每日運勢</h3>
-        <p>提供12星座今日/明日/本週/本月運勢分析，包括愛情、事業、財運提示。</p>
-        <span class="tag">每日更新</span>
+        <h3 data-i18n="feature_horo_title">星座每日運勢</h3>
+        <p data-i18n="feature_horo_desc">提供12星座今日/明日/本週/本月運勢分析，包括愛情、事業、財運提示。</p>
+        <span class="tag" data-i18n="tag_daily">每日更新</span>
       </div>
       
-      <div class="feature-card" onclick="location.href='quiz.html'">
+      <div class="feature-card" onclick="location.href='games.html'">
         <div class="feature-icon">🎮</div>
-        <h3>星座遊戲測驗</h3>
-        <p>透過有趣的心理測驗，找出你內心的星座本質。發現你的遊戲人格！</p>
-        <span class="tag new">新功能</span>
+        <h3 data-i18n="feature_quiz_title">星座遊戲測驗</h3>
+        <p data-i18n="feature_quiz_desc">透過有趣的心理測驗，找出你內心的星座本質。發現你的遊戲人格！</p>
+      </div>
+      
+      <div class="feature-card" onclick="location.href='wheel.html'">
+        <div class="feature-icon">🎡</div>
+        <h3 data-i18n="feature_wheel_title">星座幸運轉盤</h3>
+        <p data-i18n="feature_wheel_desc">旋轉命運之輪，根據你的星座得到今日幸運提示！</p>
+        <span class="tag new" data-i18n="tag_new">new</span>
+      </div>
+
+      <div class="feature-card" onclick="location.href='blocks.html'">
+        <div class="feature-icon">🧱</div>
+        <h3 data-i18n="feature_blocks_title">方塊遊戲</h3>
+        <p data-i18n="feature_blocks_desc">考驗反應與速度的方塊消除遊戲，支援鍵盤與觸控操作。</p>
+        <span class="tag new" data-i18n="tag_new">new</span>
       </div>
       
       <div class="feature-card" onclick="location.href='knowledge.html'">
         <div class="feature-icon">📚</div>
-        <h3>星座知識庫</h3>
-        <p>深入了解12星座的性格特質、幸運物、幸運色、適合職業等完整資訊。</p>
-        <span class="tag">深入學習</span>
+        <h3 data-i18n="feature_knowledge_title">星座知識庫</h3>
+        <p data-i18n="feature_knowledge_desc">深入了解12星座的性格特質、幸運物、幸運色、適合職業等完整資訊。</p>
+        <span class="tag" data-i18n="tag_daily">深入學習</span>
       </div>
       
-      <div class="feature-card" onclick="location.href='#affiliate'">
+      <!-- Feature card already hidden via CSS -->
+      <div class="feature-card" onclick="location.href='#affiliate'" style="display:none">
         <div class="feature-icon">🤝</div>
-        <h3>聯盟行銷</h3>
-        <p>推廣連結賺取佣金。分享星座內容賺取額外收入，流量變現最佳工具。</p>
-        <span class="tag">立即加入</span>
+        <h3 data-i18n="feature_affiliate_title">聯盟行銷</h3>
+        <p data-i18n="feature_affiliate_desc">推廣連結賺取佣金。分享星座內容賺取額外收入，流量變現最佳工具。</p>
+        <span class="tag" data-i18n="tag_hot">立即加入</span>
       </div>
     </section>
 
     <!-- 會員訂閱區 -->
     <section class="subscribe-section" id="subscribe">
-      <h2>📬 訂閱每日星座運勢</h2>
+      <h2 data-i18n="subscribe_title">📬 訂閱每日星座運勢</h2>
       <p>輸入 Email，每日收到精選星座運勢預測</p>
       <form class="subscribe-form" id="subscribeForm">
-        <input type="email" placeholder="輸入你的 Email" required id="emailInput">
-        <button type="submit">立即訂閱</button>
+        <input type="email" data-i18n-placeholder="subscribe_placeholder" placeholder="輸入你的 Email" required id="emailInput">
+        <button type="submit" data-i18n="subscribe_btn">立即訂閱</button>
       </form>
-      <p class="subscribe-note">🔒 我們重視隱私，不會發送垃圾郵件。你可以隨時取消訂閱。</p>
-      <div class="subscribe-success" id="subscribeSuccess">
+      <p class="subscribe-note" data-i18n="subscribe_note">🔒 我們重視隱私，不會發送垃圾郵件。你可以隨時取消訂閱。</p>
+      <div class="subscribe-success" id="subscribeSuccess" data-i18n="subscribe_success">
         ✅ 訂閱成功！感謝你的加入，我們會每天發送星座運勢到你的信箱。
       </div>
     </section>
 
     <!-- 聯盟行銷區 -->
     <section class="affiliate-section" id="affiliate">
-      <h2>💎 推薦商品與課程</h2>
+      <h2 data-i18n="affiliate_title">🛒 蝦皮聯盟行銷</h2>
       <div class="affiliate-grid">
         <div class="affiliate-card">
-          <span class="badge">熱銷課程</span>
-          <h3>星座命理入門線上課</h3>
-          <p>從零開始學習占星術，了解行星、宮位、相位的奧秘。</p>
-          <div class="price">NT$2,980</div>
-          <div class="commission">🎁 推廣佣金 30% (約 NT$894)</div>
-          <a href="#" class="affiliate-btn">查看詳情</a>
+          <span class="badge">熱銷</span>
+          <h3>🔮 星座命理相關商品</h3>
+          <p>推廣星座水晶、塔羅牌、命理書籍等商品，獲得佣金回饋。</p>
+          <div class="commission">🎁 推廣佣金最高 20%</div>
+          <a href="https://shop.rr.tw/link?text=星座命理" class="affiliate-btn" target="_blank">加入蝦皮聯盟</a>
         </div>
-        
+
         <div class="affiliate-card">
-          <span class="badge">能量水晶</span>
-          <h3>星座守護水晶手環</h3>
-          <p>根據你的太陽星座挑選專屬水晶，帶來正能量與好運。</p>
-          <div class="price">NT$1,280</div>
-          <div class="commission">🎁 推廣佣金 25% (約 NT$320)</div>
-          <a href="#" class="affiliate-btn">查看詳情</a>
+          <span class="badge">暢銷</span>
+          <h3>📿 水晶飾品推廣</h3>
+          <p>根據12星座推薦專屬水晶手環、項鍊等飾品，適合星座愛好者。</p>
+          <div class="commission">🎁 推廣佣金 15-25%</div>
+          <a href="https://shop.rr.tw/link?text=星座水晶" class="affiliate-btn" target="_blank">推廣連結</a>
         </div>
-        
+
         <div class="affiliate-card">
-          <span class="badge">占星工具</span>
-          <h3>專業占星軟體一年訂閱</h3>
-          <p>專業占星師推薦工具，支援本命盤、合盤、推運分析。</p>
-          <div class="price">NT$3,600/年</div>
-          <div class="commission">🎁 推廣佣金 40% (約 NT$1,440)</div>
-          <a href="#" class="affiliate-btn">查看詳情</a>
+          <span class="badge">新上架</span>
+          <h3>📚 占星書籍與課程</h3>
+          <p>占星術入門書籍、線上課程推薦，推廣連結賺取額外收入。</p>
+          <div class="commission">🎁 推廣佣金 30%+</div>
+          <a href="https://shop.rr.tw/link?text=占星入門" class="affiliate-btn" target="_blank">立即推廣</a>
         </div>
       </div>
+      <p style="text-align:center; margin-top:20px; color:#888; font-size:0.9rem;">* 以上為蝦皮聯盟行銷推廣連結，實際佣金以蝦皮官方公告為準</p>
     </section>
 
     <!-- 底部 -->
     <footer class="footer">
-      <p>© 2024 星座命理平台 | <a href="#subscribe">訂閱電子報</a> | <a href="#affiliate">聯盟行銷</a></p>
-      <p>流量變現 · 聯盟行銷 · 星座內容創作</p>
+      <p>© 2024 <span data-i18n="footer_copyright">SmartLink 星座命理平台</span></p>
     </footer>
   </div>
 
+  <script src="translation.js"></script>
   <script>
+    // 頁面載入時初始化語言
+    initLanguage();
+
     // 十二星座資料
     const zodiacData = [
       { icon: '♈', name: '牡羊座', symbol: 'aries', color: '#ff6b6b' },
@@ -626,6 +845,91 @@
       { icon: '♒', name: '水瓶座', symbol: 'aquarius', color: '#22b8cf' },
       { icon: '♓', name: '雙魚座', symbol: 'pisces', color: '#748ffc' }
     ];
+
+    // 各星座開運顏色
+    const ZODIAC_LUCKY_COLORS = [
+      { name: '火焰紅', nameEn: 'Flame Red', color: '#ff6b6b', desc: '牡羊座今日充滿行動力與領導力，紅色能量讓你勇於表達想法，适合主动出击。', descEn: 'Aries brings action and leadership today. Red energy empowers you to take initiative and speak your mind boldly.' },
+      { name: '大地綠', nameEn: 'Earth Green', color: '#51cf66', desc: '金牛座今日財運與享受運佳，綠色象徵穩定與豐收，適合處理財務與品味美食。', descEn: 'Taurus enjoys financial luck and sensory pleasures today. Green symbolizes stability and abundance in all matters.' },
+      { name: '陽光黃', nameNameEn: 'Sunshine Yellow', color: '#ffd43b', desc: '雙子座今日思維活躍、創意爆發，黃色能量提升溝通與學習運，適合表達與交流。', descEn: 'Gemini enjoys active thinking and creativity today. Yellow boosts communication, learning, and social interactions.' },
+      { name: '月光銀', nameEn: 'Moonlight Silver', color: '#74c0fc', desc: '巨蟹座今日情感細膩、直覺敏銳，銀藍色能量守護你的安全感，適合陪伴家人。', descEn: 'Cancer feels emotional wisdom and intuition today. Silver-blue energy protects your sense of security and nurtures loved ones.' },
+      { name: '皇家金', nameEn: 'Royal Gold', color: '#ffd43b', desc: '獅子座今日魅力四射、運勢高漲，金色能量增添貴氣與自信，適合展現領導風範。', descEn: 'Leo radiates charisma and confidence today. Gold energy amplifies your royal presence and attracts admiration.' },
+      { name: '純淨米', nameEn: 'Pure Cream', color: '#f8f9fa', desc: '處女座今日注重細節與健康，米白色能量幫助你理清思緒，適合整理與計劃。', descEn: 'Virgo focuses on details and wellness today. Cream-colored energy helps organize thoughts and maintain healthy routines.' },
+      { name: '浪漫粉', nameEn: 'Romantic Pink', color: '#f783ac', desc: '天秤座今日人際和諧、桃花綻放，粉色能量提升魅力與美感，適合約會與社交。', descEn: 'Libra enjoys harmonious relationships and charm today. Pink enhances beauty, diplomacy, and romantic connections.' },
+      { name: '深邃紫', nameEn: 'Deep Purple', color: '#9775fa', desc: '天蠍座今日直覺強大、洞察力銳利，深紫色能量保護你的神秘感，適合策略思考。', descEn: 'Scorpio enjoys powerful intuition and insight today. Deep purple protects your mystique and enhances strategic thinking.' },
+      { name: '自由藍', nameEn: 'Freedom Blue', color: '#748ffc', desc: '射手座今日乐观积极、运势上扬，蓝色能量拓展视野，适合旅行与学习新事物。', descEn: 'Sagittarius feels optimistic and adventurous today. Blue expands horizons and brings luck in travel and learning.' },
+      { name: '堅固灰', nameEn: 'Solid Gray', color: '#495057', desc: '摩羯座今日務實穩重、事業運佳，灰色能量幫助你腳踏實地，適合事業與學業規劃。', descEn: 'Capricorn is practical and career-focused today. Gray brings discipline and determination for long-term goals.' },
+      { name: '科技銀', nameEn: 'Tech Silver', color: '#22b8cf', desc: '水瓶座今日創意無限、想法前衛，銀藍色能量提升科技感與人道精神，適合創新與發明。', descEn: 'Aquarius enjoys innovative ideas and humanitarian causes today. Silver-blue boosts originality and forward-thinking.' },
+      { name: '夢幻紫', nameEn: 'Dream Purple', color: '#748ffc', desc: '雙魚座今日靈感豐富、感受力強，淡紫色能量提升創意與藝術表現，適合創作與冥想。', descEn: 'Pisces enjoys rich imagination and sensitivity today. Lavender enhances creativity, artistic expression, and spiritual connection.' }
+    ];
+
+    // 當前選中的星座索引
+    let selectedLuckyZodiacIndex = null;
+
+    function getTodayLuckyColorForZodiac(zodiacIndex) {
+      const today = new Date();
+      const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+      return ZODIAC_LUCKY_COLORS[(zodiacIndex + seed) % ZODIAC_LUCKY_COLORS.length];
+    }
+
+    function createLuckyColor() {
+      const container = document.getElementById('luckyColorContent');
+      const isZh = !document.documentElement.lang || document.documentElement.lang.startsWith('zh');
+
+      let html = '<div class="lucky-color-selector">';
+      zodiacData.forEach((z, i) => {
+        const isSelected = selectedLuckyZodiacIndex === i;
+        html += `<div class="lucky-zodiac-btn ${isSelected ? 'selected' : ''}" onclick="selectLuckyZodiac(${i})" style="border-color: ${z.color}; ${isSelected ? 'background:' + z.color + '22;' : ''}">
+          <span class="lucky-zodiac-icon">${z.icon}</span>
+          <span class="lucky-zodiac-name">${z.name}</span>
+        </div>`;
+      });
+      html += '</div>';
+
+      if (selectedLuckyZodiacIndex !== null) {
+        const lucky = ZODIAC_LUCKY_COLORS[selectedLuckyZodiacIndex];
+        const z = zodiacData[selectedLuckyZodiacIndex];
+        html += `
+          <div class="lucky-color-result">
+            <div class="lucky-color-swatch" style="background: ${lucky.color}; box-shadow: 0 0 30px ${lucky.color}66;"></div>
+            <div class="lucky-color-info">
+              <div class="lucky-color-name">${isZh ? z.name : t(z.symbol)} ${isZh ? lucky.name : lucky.nameEn}</div>
+              <div class="lucky-color-desc">${isZh ? lucky.desc : lucky.descEn}</div>
+            </div>
+          </div>`;
+      } else {
+        html += `<div class="lucky-color-hint">${isZh ? '👆 點選上方星座，查看該星座的今日開運顏色' : '👆 Tap a zodiac sign above to see today\'s lucky color'}</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function selectLuckyZodiac(index) {
+      selectedLuckyZodiacIndex = index;
+      createLuckyColor();
+    }
+
+    // 監聽語言變化事件，重新渲染需要翻譯的內容
+    window.addEventListener('languageChanged', function(e) {
+      // 重新翻譯星座名稱
+      updateZodiacNames();
+      // 重新翻譯運勢狀態
+      updateHoroscopeStatus();
+      // 重新渲染開運顏色
+      createLuckyColor();
+    });
+
+    function updateZodiacNames() {
+      const items = document.querySelectorAll('.zodiac-item');
+      const names = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
+      items.forEach((item, i) => {
+        const nameEl = item.querySelector('.name');
+        if (nameEl) nameEl.textContent = t(names[i]);
+      });
+    }
+
+    function updateHoroscopeStatus() {
+      // status labels handled by translation system
+    }
 
     // 今日幸運星座（基於日期生成，模擬數據）
     function getTodayLucky() {
@@ -663,7 +967,43 @@
         item.className = 'zodiac-item';
         item.innerHTML = `
           <div class="icon">${z.icon}</div>
+          <div class="name">${t(z.symbol)}</div>
+        `;
+        item.style.cursor = 'pointer';
+        item.onclick = () => location.href = `horoscope.html?zodiac=${z.symbol}`;
+        grid.appendChild(item);
+      });
+    }
+    
+    // 建立今日星座運勢網格
+    function createHoroscopeGrid() {
+      const grid = document.getElementById('horoscopeGrid');
+      const today = new Date();
+      const dateSeed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+
+      zodiacData.forEach((z, i) => {
+        // 基於日期和星座产生确定的总分（60-95之间）
+        const score = 60 + ((dateSeed + i * 7) % 36);
+
+        // 狀態文字（使用翻譯）
+        let statusKey = 'status_normal';
+        let barColor = '#ffd43b';
+        if (score >= 85) { statusKey = 'status_super'; barColor = '#51cf66'; }
+        else if (score >= 75) { statusKey = 'status_good'; barColor = '#74c0fc'; }
+        else if (score >= 65) { statusKey = 'status_normal'; barColor = '#ffd43b'; }
+
+        const item = document.createElement('div');
+        item.className = 'horoscope-item';
+        const statusText = t(statusKey);
+        const scoreUnit = t('score_unit');
+        item.innerHTML = `
+          <div class="icon">${z.icon}</div>
           <div class="name">${z.name}</div>
+          <div class="score">${score}${scoreUnit}</div>
+          <div class="status">${statusText}</div>
+          <div class="mini-bar">
+            <div class="mini-bar-fill" style="width: ${score}%; background: ${barColor};"></div>
+          </div>
         `;
         item.style.cursor = 'pointer';
         item.onclick = () => location.href = `horoscope.html?zodiac=${z.symbol}`;
@@ -675,14 +1015,14 @@
     function createLuckySlider() {
       const slider = document.getElementById('luckySlider');
       const luckyList = getTodayLucky().slice(0, 3);
-      const ranks = ['第一名', '第二名', '第三名'];
-      
+      const ranks = [t('rank_1'), t('rank_2'), t('rank_3')];
+
       luckyList.forEach((z, i) => {
         const item = document.createElement('div');
         item.className = 'lucky-item';
         item.innerHTML = `
           <div class="icon">${z.icon}</div>
-          <div class="name">${z.name}</div>
+          <div class="name">${t(z.symbol)}</div>
           <div class="rank">${ranks[i]}</div>
         `;
         item.style.border = `2px solid ${z.color}`;
@@ -699,7 +1039,8 @@
       const email = document.getElementById('emailInput').value;
       // 儲存到 localStorage（實際應用需後端）
       const subscribers = JSON.parse(localStorage.getItem('zodiacSubscribers') || '[]');
-      if (!subscribers.includes(email)) {
+      // 檢查是否已訂閱（比對 email 欄位，而非整個物件）
+      if (!subscribers.some(s => s.email === email)) {
         subscribers.push({ email, zodiac: null, subscribedAt: new Date().toISOString() });
         localStorage.setItem('zodiacSubscribers', JSON.stringify(subscribers));
       }
@@ -710,7 +1051,9 @@
     // 初始化
     createStarfield();
     createZodiacGrid();
+    createHoroscopeGrid();
     createLuckySlider();
+    createLuckyColor();
   </script>
 </body>
 </html>

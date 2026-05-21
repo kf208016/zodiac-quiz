@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>📅 星座運勢 — 每日每週每月分析</title>
+  <title data-i18n="horo_title">📅 星座運勢 — 每日每週每月分析</title>
+  <script src="translation.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -109,6 +110,12 @@
       .notification-bar { flex-direction: column; text-align: center; }
       .notification-bar .text { flex-direction: column; }
     }
+
+    /* 語言切換 */
+    .lang-toggle { display: flex; gap: 5px; margin-left: 15px; }
+    .lang-btn { padding: 6px 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 15px; color: #888; font-size: 0.8rem; cursor: pointer; transition: all 0.3s; font-family: inherit; }
+    .lang-btn:hover { color: #fff; background: rgba(255,255,255,0.15); }
+    .lang-btn.active { background: linear-gradient(135deg, #f093fb, #f5576c); color: #fff; border-color: transparent; }
   </style>
 </head>
 <body>
@@ -116,29 +123,30 @@
   
   <div class="container">
     <nav class="navbar">
-      <div class="logo">✨ 星座命理</div>
+      <div class="logo" data-i18n="site_title">✨ 星座命理</div>
       <div class="nav-links">
-        <a href="index.html">首頁</a>
-        <a href="natal.html">命盤查詢</a>
-        <a href="compatibility.html">星座配對</a>
-        <a href="horoscope.html" class="active">星座運勢</a>
-        <a href="quiz.html">遊戲測驗</a>
-        <a href="knowledge.html">星座知識</a>
+        <a href="index.html" data-i18n="nav_home">首頁</a>
+        <a href="natal.html" data-i18n="nav_natal">命盤查詢</a>
+        <a href="compatibility.html" data-i18n="nav_compat">星座配對</a>
+        <a href="horoscope.html" class="active" data-i18n="nav_horo">星座運勢</a>
+        <a href="quiz.html" data-i18n="nav_quiz">遊戲測驗</a>
+        <a href="knowledge.html" data-i18n="nav_knowledge">星座知識</a>
+        <div class="lang-toggle" id="langToggle"></div>
       </div>
     </nav>
 
     <div class="page-title">
-      <h1>📅 星座運勢</h1>
-      <p>每日、每週、每月運勢分析</p>
+      <h1 data-i18n="horo_title">📅 星座運勢</h1>
+      <p data-i18n="horo_subtitle">每日、每週、每月運勢分析</p>
     </div>
 
     <!-- 通知訂閱列 -->
     <div class="notification-bar">
       <div class="text">
         <span class="bell">🔔</span>
-        <p>訂閱 <span class="highlight">每日星座通知</span>，第一時間收到明日運勢預測</p>
+        <p data-i18n="notify_desc">訂閱 <span class="highlight" data-i18n="notify_title">每日星座通知</span>，第一時間收到明日運勢預測</p>
       </div>
-      <button class="notify-btn" id="notifyBtn" onclick="toggleNotification()">🔔 開啟通知</button>
+      <button class="notify-btn" id="notifyBtn" data-i18n="notify_btn" onclick="toggleNotification()">🔔 開啟通知</button>
     </div>
 
     <!-- 星座選擇 -->
@@ -146,10 +154,10 @@
 
     <!-- 時間區段 -->
     <div class="period-tabs">
-      <div class="period-tab active" data-period="today" onclick="changePeriod('today')">今日</div>
-      <div class="period-tab" data-period="tomorrow" onclick="changePeriod('tomorrow')">明日</div>
-      <div class="period-tab" data-period="week" onclick="changePeriod('week')">本週</div>
-      <div class="period-tab" data-period="month" onclick="changePeriod('month')">本月</div>
+      <div class="period-tab active" data-period="today" data-i18n="period_today" onclick="changePeriod('today')">今日</div>
+      <div class="period-tab" data-period="tomorrow" data-i18n="period_tomorrow" onclick="changePeriod('tomorrow')">明日</div>
+      <div class="period-tab" data-period="week" data-i18n="period_week" onclick="changePeriod('week')">本週</div>
+      <div class="period-tab" data-period="month" data-i18n="period_month" onclick="changePeriod('month')">本月</div>
     </div>
 
     <!-- 運勢內容 -->
@@ -176,19 +184,19 @@
       <div class="score-display">
         <div class="score-item">
           <div class="score-value" id="loveScore">85</div>
-          <div class="score-label">愛情</div>
+          <div class="score-label" data-i18n="category_love">愛情</div>
         </div>
         <div class="score-item">
           <div class="score-value" id="careerScore">72</div>
-          <div class="score-label">事業</div>
+          <div class="score-label" data-i18n="category_career">事業</div>
         </div>
         <div class="score-item">
           <div class="score-value" id="moneyScore">68</div>
-          <div class="score-label">財運</div>
+          <div class="score-label" data-i18n="category_money">財運</div>
         </div>
         <div class="score-item">
           <div class="score-value" id="healthScore">90</div>
-          <div class="score-label">健康</div>
+          <div class="score-label" data-i18n="category_health">健康</div>
         </div>
       </div>
       
@@ -196,80 +204,80 @@
         <div class="section-item">
           <div class="section-icon">💕</div>
           <div class="section-content">
-            <h4>愛情運勢 <span id="loveRating"></span></h4>
+            <h4 data-i18n="category_love">愛情運勢 <span id="loveRating"></span></h4>
             <p id="loveDesc">今天的愛情運勢相當不錯！單身者有機會在社交場合遇到心動的對象，已有伴侶的人則適合安排一個浪漫的約會來增進感情。注意傾聽伴侶的想法，良好的溝通能讓關係更加穩固。</p>
           </div>
         </div>
         <div class="section-item">
           <div class="section-icon">💼</div>
           <div class="section-content">
-            <h4>事業運勢 <span id="careerRating"></span></h4>
+            <h4 data-i18n="category_career">事業運勢 <span id="careerRating"></span></h4>
             <p id="careerDesc">工作上保持積極主動的態度，會有好的表現機會。适合提出創新想法，能得到上司的賞識。注意不要過度自信，虛心聽取他人意見能讓你更上一層樓。</p>
           </div>
         </div>
         <div class="section-item">
           <div class="section-icon">💰</div>
           <div class="section-content">
-            <h4>財運運勢 <span id="moneyRating"></span></h4>
+            <h4 data-i18n="category_money">財運運勢 <span id="moneyRating"></span></h4>
             <p id="moneyDesc">財運普通，需注意日常開銷控制。沒有偏財運，不建議進行風險投資。穩定的儲蓄習慣能為你未來的財務安全打下良好基礎。</p>
           </div>
         </div>
         <div class="section-item">
           <div class="section-icon">🏃</div>
           <div class="section-content">
-            <h4>健康建議 <span id="healthRating"></span></h4>
+            <h4 data-i18n="category_health">健康建議 <span id="healthRating"></span></h4>
             <p id="healthDesc">健康狀況良好，但要注意作息規律。建議抽時間進行適度運動，像是散步、瑜伽或游泳都不錯。保持良好的睡眠質量能讓你更有活力。</p>
           </div>
         </div>
       </div>
       
       <div class="lucky-info">
-        <h4>🍀 今日幸運條件</h4>
+        <h4 data-i18n="lucky_conditions">🍀 今日幸運條件</h4>
         <div class="lucky-items" id="luckyItems"></div>
       </div>
       
       <div class="nav-tip">
-        <h4>💡 想要更精確的分析？</h4>
-        <p>輸入你的出生年月日時刻，<a href="natal.html">查詢完整命盤</a>，獲得個人化的行星位置與運勢預測。</p>
+        <h4 data-i18n="nav_tip_title">💡 想要更精確的分析？</h4>
+        <p data-i18n="nav_tip_desc">輸入你的出生年月日時刻，<a href="natal.html" data-i18n="nav_tip_link">查詢完整命盤</a>，獲得個人化的行星位置與運勢預測。</p>
       </div>
     </div>
     
     <div class="footer">
-      <p>© 2024 星座命理平台 | <a href="index.html">返回首頁</a> | <a href="#subscribe" onclick="location.href='index.html#subscribe'">訂閱通知</a></p>
+      <p>© 2024 <span data-i18n="footer_copyright">星座命理平台</span> | <a href="index.html" data-i18n="nav_home">返回首頁</a> | <a href="#subscribe" data-i18n="nav_subscribe" onclick="location.href='index.html#subscribe'">訂閱通知</a></p>
     </div>
   </div>
 
 <script>
 // 星座數據
 const zodiacSigns = [
-  { symbol: 'aries', icon: '♈', name: '牡羊座', element: '火', dates: '3/21-4/19' },
-  { symbol: 'taurus', icon: '♉', name: '金牛座', element: '土', dates: '4/20-5/20' },
-  { symbol: 'gemini', icon: '♊', name: '雙子座', element: '風', dates: '5/21-6/21' },
-  { symbol: 'cancer', icon: '♋', name: '巨蟹座', element: '水', dates: '6/22-7/22' },
-  { symbol: 'leo', icon: '♌', name: '獅子座', element: '火', dates: '7/23-8/22' },
-  { symbol: 'virgo', icon: '♍', name: '處女座', element: '土', dates: '8/23-9/22' },
-  { symbol: 'libra', icon: '♎', name: '天秤座', element: '風', dates: '9/23-10/23' },
-  { symbol: 'scorpio', icon: '♏', name: '天蠍座', element: '水', dates: '10/24-11/22' },
-  { symbol: 'sagittarius', icon: '♐', name: '射手座', element: '火', dates: '11/23-12/21' },
-  { symbol: 'capricorn', icon: '♑', name: '摩羯座', element: '土', dates: '12/22-1/19' },
-  { symbol: 'aquarius', icon: '♒', name: '水瓶座', element: '風', dates: '1/20-2/18' },
-  { symbol: 'pisces', icon: '♓', name: '雙魚座', element: '水', dates: '2/19-3/20' }
+  { symbol: 'aries', icon: '♈', name: '牡羊座', nameEn: 'Aries', element: '火', elementEn: 'Fire', dates: '3/21-4/19' },
+  { symbol: 'taurus', icon: '♉', name: '金牛座', nameEn: 'Taurus', element: '土', elementEn: 'Earth', dates: '4/20-5/20' },
+  { symbol: 'gemini', icon: '♊', name: '雙子座', nameEn: 'Gemini', element: '風', elementEn: 'Air', dates: '5/21-6/21' },
+  { symbol: 'cancer', icon: '♋', name: '巨蟹座', nameEn: 'Cancer', element: '水', elementEn: 'Water', dates: '6/22-7/22' },
+  { symbol: 'leo', icon: '♌', name: '獅子座', nameEn: 'Leo', element: '火', elementEn: 'Fire', dates: '7/23-8/22' },
+  { symbol: 'virgo', icon: '♍', name: '處女座', nameEn: 'Virgo', element: '土', elementEn: 'Earth', dates: '8/23-9/22' },
+  { symbol: 'libra', icon: '♎', name: '天秤座', nameEn: 'Libra', element: '風', elementEn: 'Air', dates: '9/23-10/23' },
+  { symbol: 'scorpio', icon: '♏', name: '天蠍座', nameEn: 'Scorpio', element: '水', elementEn: 'Water', dates: '10/24-11/22' },
+  { symbol: 'sagittarius', icon: '♐', name: '射手座', nameEn: 'Sagittarius', element: '火', elementEn: 'Fire', dates: '11/23-12/21' },
+  { symbol: 'capricorn', icon: '♑', name: '摩羯座', nameEn: 'Capricorn', element: '土', elementEn: 'Earth', dates: '12/22-1/19' },
+  { symbol: 'aquarius', icon: '♒', name: '水瓶座', nameEn: 'Aquarius', element: '風', elementEn: 'Air', dates: '1/20-2/18' },
+  { symbol: 'pisces', icon: '♓', name: '雙魚座', nameEn: 'Pisces', element: '水', elementEn: 'Water', dates: '2/19-3/20' }
 ];
 
 // 幸運數據
 const luckyData = {
-  aries: { color: '紅色', stone: '紅寶石', flower: '杜鵑花', number: '9', time: '上午9-11點' },
-  taurus: { color: '綠色', stone: '翡翠', flower: '牽牛花', number: '6', time: '下午4-6點' },
-  gemini: { color: '黃色', stone: '瑪瑙', flower: '茉莉花', number: '5', time: '上午10-12點' },
-  cancer: { color: '白色', stone: '月光石', flower: '百合花', number: '2', time: '晚上8-10點' },
-  leo: { color: '金色', stone: '琥珀', flower: '向日葵', number: '1', time: '下午2-4點' },
-  virgo: { color: '棕色', stone: '藍寶石', flower: '波斯菊', number: '5', time: '上午6-8點' },
-  libra: { color: '粉色', stone: '粉紅碧璽', flower: '玫瑰花', number: '6', time: '下午6-8點' },
-  scorpio: { color: '深紅', stone: '石榴石', flower: '扶桑花', number: '8', time: '晚上10-12點' },
-  sagittarius: { color: '紫色', stone: '紫水晶', flower: '薰衣草', number: '3', time: '上午11-下午1點' },
-  capricorn: { color: '灰色', stone: '黑曜石', flower: '滿天星', number: '4', time: '下午2-4點' },
-  aquarius: { color: '藍色', stone: '青金石', flower: '水仙花', number: '7', time: '晚上8-10點' },
-  pisces: { color: '海藍', stone: '海藍寶', flower: '櫻花', number: '12', time: '下午4-6點' }
+  aries: { color: '紅色', colorEn: 'Red', stone: '紅寶石', stoneEn: 'Ruby', flower: '杜鵑花', flowerEn: 'Azalea', number: '9', time: '上午9-11點', timeEn: '9-11 AM' },
+  taurus: { color: '綠色', colorEn: 'Green', stone: '翡翠', stoneEn: 'Emerald', flower: '牽牛花', flowerEn: 'Morning Glory', number: '6', time: '下午4-6點', timeEn: '4-6 PM' },
+  gemini: { color: '黃色', colorEn: 'Yellow', stone: '瑪瑙', stoneEn: 'Agate', flower: '茉莉花', flowerEn: 'Jasmine', number: '5', time: '上午10-12點', timeEn: '10 AM-12 PM' },
+  cancer: { color: '白色', colorEn: 'White', stone: '月光石', stoneEn: 'Moonstone', flower: '百合花', flowerEn: 'Lily', number: '2', time: '晚上8-10點', timeEn: '8-10 PM' },
+  leo: { color: '金色', colorEn: 'Gold', stone: '琥珀', stoneEn: 'Amber', flower: '向日葵', flowerEn: 'Sunflower', number: '1', time: '下午2-4點', timeEn: '2-4 PM' },
+  virgo: { color: '棕色', colorEn: 'Brown', stone: '藍寶石', stoneEn: 'Sapphire', flower: '波斯菊', flowerEn: 'Cosmos', number: '5', time: '上午6-8點', timeEn: '6-8 AM' },
+  libra: { color: '粉色', colorEn: 'Pink', stone: '粉紅碧璽', stoneEn: 'Pink Tourmaline', flower: '玫瑰花', flowerEn: 'Rose', number: '6', time: '下午6-8點', timeEn: '6-8 PM' },
+  scorpio: { color: '深紅', colorEn: 'Deep Red', stone: '石榴石', stoneEn: 'Garnet', flower: '扶桑花', flowerEn: 'Hibiscus', number: '8', time: '晚上10-12點', timeEn: '10 PM-12 AM' },
+  sagittarius: { color: '紫色', colorEn: 'Purple', stone: '紫水晶', stoneEn: 'Amethyst', flower: '薰衣草', flowerEn: 'Lavender', number: '3', time: '上午11-下午1點', timeEn: '11 AM-1 PM' },
+  capricorn: { color: '灰色', colorEn: 'Grey', stone: '黑曜石', stoneEn: 'Obsidian', flower: '滿天星', flowerEn: 'Baby\'s Breath', number: '4', time: '下午2-4點', timeEn: '2-4 PM' },
+  aquarius: { color: '藍色', colorEn: 'Blue', stone: '青金石', stoneEn: 'Lapis Lazuli', flower: '水仙花', flowerEn: 'Daffodil', number: '7', time: '晚上8-10點', timeEn: '8-10 PM' },
+  pisces: { color: '海藍', colorEn: 'Sea Blue', stone: '海藍寶', stoneEn: 'Aquamarine', flower: '櫻花', flowerEn: 'Cherry Blossom', number: '12', time: '下午4-6點', timeEn: '4-6 PM' }
 };
 
 // 運勢描述
@@ -298,18 +306,18 @@ const defaultHoroscope = {
 
 // 行星狀態
 const planetTransit = {
-  aries: '火星順行，行動力增強',
-  taurus: '金星守護，愛情財運兩得意',
-  gemini: '水星影響，溝通運勢佳',
-  cancer: '月亮移動，情緒較敏感',
-  leo: '太陽照射，自信滿滿',
-  virgo: '水星逆行，需注意溝通',
-  libra: '金星影響，愛情運勢強',
-  scorpio: '冥王星相位，深度轉化',
-  sagittarius: '木星擴張，幸運降臨',
-  capricorn: '土星考驗，穩健前行',
-  aquarius: '天王星創新，突破框架',
-  pisces: '海王星夢幻，直覺敏銳'
+  aries: '火星順行，行動力增強', aries_en: 'Mars direct, increased energy',
+  taurus: '金星守護，愛情財運兩得意', taurus_en: 'Venus blessing, love & finance favorable',
+  gemini: '水星影響，溝通運勢佳', gemini_en: 'Mercury influence, good communication',
+  cancer: '月亮移動，情緒較敏感', cancer_en: 'Moon moving, emotional sensitivity',
+  leo: '太陽照射，自信滿滿', leo_en: 'Sun shine, full confidence',
+  virgo: '水星逆行，需注意溝通', virgo_en: 'Mercury retrograde, communication caution',
+  libra: '金星影響，愛情運勢強', libra_en: 'Venus influence, strong love运势',
+  scorpio: '冥王星相位，深度轉化', scorpio_en: 'Pluto aspect, deep transformation',
+  sagittarius: '木星擴張，幸運降臨', sagittarius_en: 'Jupiter expansion, luck arrives',
+  capricorn: '土星考驗，穩健前行', capricorn_en: 'Saturn test, steady progress',
+  aquarius: '天王星創新，突破框架', aquarius_en: 'Uranus innovation, breaking barriers',
+  pisces: '海王星夢幻，直覺敏銳', pisces_en: 'Neptune dreamy, sharp intuition'
 };
 
 let selectedZodiac = 'aries';
@@ -335,7 +343,8 @@ function createZodiacSelector() {
     const btn = document.createElement('div');
     btn.className = 'zodiac-btn' + (z.symbol === selectedZodiac ? ' active' : '');
     btn.dataset.zodiac = z.symbol;
-    btn.innerHTML = `<span class="icon">${z.icon}</span><span class="name">${z.name}</span>`;
+    const name = currentLang === 'en' ? z.nameEn : z.name;
+    btn.innerHTML = `<span class="icon">${z.icon}</span><span class="name">${name}</span>`;
     btn.onclick = () => selectZodiac(z.symbol);
     container.appendChild(btn);
   });
@@ -376,23 +385,36 @@ function updateHoroscope() {
   const dateStr = formatDate(today);
   document.getElementById('horoscopeDate').textContent = dateStr;
   
-  const periodNames = { today: '今日', tomorrow: '明日', week: '本週', month: '本月' };
-  document.getElementById('horoscopePeriod').textContent = `${periodNames[selectedPeriod]}運勢`;
+  const periodNames = { 
+    today: currentLang === 'en' ? 'Today' : '今日', 
+    tomorrow: currentLang === 'en' ? 'Tomorrow' : '明日', 
+    week: currentLang === 'en' ? 'This Week' : '本週', 
+    month: currentLang === 'en' ? 'This Month' : '本月' 
+  };
+  const periodSuffix = currentLang === 'en' ? ' Horoscope' : '運勢';
+  document.getElementById('horoscopePeriod').textContent = periodNames[selectedPeriod] + periodSuffix;
   
   // 星座資訊
   document.getElementById('horoscopeIcon').textContent = z.icon;
-  document.getElementById('horoscopeTitle').textContent = z.name;
-  document.getElementById('elementText').textContent = z.element + '象星座';
+  const signName = currentLang === 'en' ? z.nameEn : z.name;
+  document.getElementById('horoscopeTitle').textContent = signName;
+  const elementName = currentLang === 'en' ? z.elementEn + ' Sign' : z.element + '象星座';
+  document.getElementById('elementText').textContent = elementName;
   
   // 行星狀態
-  document.getElementById('summaryText').textContent = planetTransit[selectedZodiac];
+  const transitKey = selectedZodiac + (currentLang === 'en' ? '_en' : '');
+  document.getElementById('summaryText').textContent = planetTransit[transitKey] || planetTransit[selectedZodiac];
   
   // 獲取運勢資料
   const signData = horoscopeData[selectedZodiac] || defaultHoroscope;
   const periodData = signData[selectedPeriod] || defaultHoroscope[selectedPeriod];
   
-  // 計算分數（基於日期和星座產生相對穩定的數值）
-  const seed = zodiacSigns.findIndex(s => s.symbol === selectedZodiac) + today.getDate() + today.getMonth() * 31;
+  // 計算分數（基於日期、星座和期間產生相對穩定的數值）
+  const periodIndex = { today: 0, tomorrow: 1, week: 2, month: 3 };
+  const seed = zodiacSigns.findIndex(s => s.symbol === selectedZodiac) + 
+               today.getDate() + 
+               today.getMonth() * 31 + 
+               (periodIndex[selectedPeriod] || 0) * 100;
   const baseLove = 65 + (seed % 30);
   const baseCareer = 60 + ((seed * 2) % 35);
   const baseMoney = 55 + ((seed * 3) % 40);
@@ -415,18 +437,32 @@ function updateHoroscope() {
   document.getElementById('moneyDesc').textContent = periodData.money;
   document.getElementById('healthDesc').textContent = periodData.health;
   
-  // 幸運物
+  // 幸運物 - 雙語支援
+  const luckyColor = currentLang === 'en' ? lucky.colorEn : lucky.color;
+  const luckyStone = currentLang === 'en' ? lucky.stoneEn : lucky.stone;
+  const luckyFlower = currentLang === 'en' ? lucky.flowerEn : lucky.flower;
+  const luckyTime = currentLang === 'en' ? lucky.timeEn : lucky.time;
+  const colorLabel = currentLang === 'en' ? 'Color:' : '色：';
+  const stoneLabel = currentLang === 'en' ? 'Stone:' : '石：';
+  const flowerLabel = currentLang === 'en' ? 'Flower:' : '花：';
+  const numberLabel = currentLang === 'en' ? '#:' : '數：';
+  const timeLabel = currentLang === 'en' ? 'Time:' : '時段：';
+  
   document.getElementById('luckyItems').innerHTML = `
-    <div class="lucky-item"><span class="icon">🎨</span><span>幸運色：<strong>${lucky.color}</strong></span></div>
-    <div class="lucky-item"><span class="icon">🔮</span><span>幸運石：<strong>${lucky.stone}</strong></span></div>
-    <div class="lucky-item"><span class="icon">🌸</span><span>幸運花：<strong>${lucky.flower}</strong></span></div>
-    <div class="lucky-item"><span class="icon">🔢</span><span>幸運數：<strong>${lucky.number}</strong></span></div>
-    <div class="lucky-item"><span class="icon">⏰</span><span>幸運時段：<strong>${lucky.time}</strong></span></div>
+    <div class="lucky-item"><span class="icon">🎨</span><span>${colorLabel}<strong>${luckyColor}</strong></span></div>
+    <div class="lucky-item"><span class="icon">🔮</span><span>${stoneLabel}<strong>${luckyStone}</strong></span></div>
+    <div class="lucky-item"><span class="icon">🌸</span><span>${flowerLabel}<strong>${luckyFlower}</strong></span></div>
+    <div class="lucky-item"><span class="icon">🔢</span><span>${numberLabel}<strong>${lucky.number}</strong></span></div>
+    <div class="lucky-item"><span class="icon">⏰</span><span>${timeLabel}<strong>${luckyTime}</strong></span></div>
   `;
 }
 
 // 格式化日期
 function formatDate(date) {
+  if (currentLang === 'en') {
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    return date.toLocaleDateString('en-US', options);
+  }
   const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
   return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 ${weekdays[date.getDay()]}`;
 }
@@ -436,6 +472,7 @@ function toggleNotification() {
   const btn = document.getElementById('notifyBtn');
   const subscribers = JSON.parse(localStorage.getItem('zodiacSubscribers') || '[]');
   const currentZodiac = selectedZodiac;
+  const signName = currentLang === 'en' ? zodiacSigns.find(z => z.symbol === currentZodiac).nameEn : zodiacSigns.find(z => z.symbol === currentZodiac).name;
   
   // 檢查是否已訂閱
   const existing = subscribers.find(s => s.zodiac === currentZodiac);
@@ -443,25 +480,29 @@ function toggleNotification() {
     // 取消訂閱
     const filtered = subscribers.filter(s => s.zodiac !== currentZodiac);
     localStorage.setItem('zodiacSubscribers', JSON.stringify(filtered));
-    btn.textContent = '🔔 開啟通知';
+    btn.textContent = currentLang === 'en' ? '🔔 Enable' : '🔔 開啟通知';
     btn.classList.remove('subscribed');
-    alert(`已取消 ${zodiacSigns.find(z => z.symbol === currentZodiac).name} 的通知`);
+    alert(currentLang === 'en' ? `Unsubscribed from ${signName}` : `已取消 ${signName} 的通知`);
   } else {
     // 檢查是否有 email
+    const emailPrompt = currentLang === 'en' ? 'Enter your email to subscribe:' : '請輸入 Email 以訂閱通知：';
+    const successMsg = currentLang === 'en' ? 'Subscribed! Daily horoscope will be sent to your inbox.' : '訂閱成功！我們會每天發送星座運勢到您的信箱。';
+    const subscribedText = currentLang === 'en' ? '✓ Subscribed' : '✓ 已訂閱';
+    
     if (subscribers.length > 0 && subscribers[0].email) {
       subscribers.push({ ...subscribers[0], zodiac: currentZodiac, subscribedAt: new Date().toISOString() });
       localStorage.setItem('zodiacSubscribers', JSON.stringify(subscribers));
-      btn.textContent = '✓ 已訂閱';
+      btn.textContent = subscribedText;
       btn.classList.add('subscribed');
-      alert(`已訂閱 ${zodiacSigns.find(z => z.symbol === currentZodiac).name} 每日通知！`);
+      alert(currentLang === 'en' ? `Subscribed to ${signName} daily notifications!` : `已訂閱 ${signName} 每日通知！`);
     } else {
-      const email = prompt('請輸入 Email 以訂閱通知：');
+      const email = prompt(emailPrompt);
       if (email) {
         subscribers.push({ email, zodiac: currentZodiac, subscribedAt: new Date().toISOString() });
         localStorage.setItem('zodiacSubscribers', JSON.stringify(subscribers));
-        btn.textContent = '✓ 已訂閱';
+        btn.textContent = subscribedText;
         btn.classList.add('subscribed');
-        alert('訂閱成功！我們會每天發送星座運勢到您的信箱。');
+        alert(successMsg);
       }
     }
   }
@@ -472,10 +513,11 @@ function checkSubscription() {
   const subscribers = JSON.parse(localStorage.getItem('zodiacSubscribers') || '[]');
   const btn = document.getElementById('notifyBtn');
   const currentZodiac = selectedZodiac;
+  const subscribedText = currentLang === 'en' ? '✓ Subscribed' : '✓ 已訂閱';
   
   const existing = subscribers.find(s => s.zodiac === currentZodiac);
   if (existing) {
-    btn.textContent = '✓ 已訂閱';
+    btn.textContent = subscribedText;
     btn.classList.add('subscribed');
   }
 }
@@ -489,12 +531,32 @@ function initFromURL() {
   }
 }
 
+// 更新星座選擇器名稱（雙語支援）
+function updateZodiacSelectorNames() {
+  document.querySelectorAll('.zodiac-btn').forEach(btn => {
+    const symbol = btn.dataset.zodiac;
+    const z = zodiacSigns.find(s => s.symbol === symbol);
+    const name = currentLang === 'en' ? z.nameEn : z.name;
+    btn.querySelector('.name').textContent = name;
+  });
+}
+
+// 監聽語言變化
+window.addEventListener('languageChanged', function(e) {
+  updateZodiacSelectorNames();
+  updateHoroscope();
+});
+
 // 初始化
 createStarfield();
 createZodiacSelector();
+initLanguage();
 updateHoroscope();
 checkSubscription();
 initFromURL();
+
+// 渲染語言切換按鈕
+document.getElementById('langToggle').innerHTML = getLangToggleHTML();
 </script>
 </body>
 </html>

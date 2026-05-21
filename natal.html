@@ -32,7 +32,10 @@
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
     .form-group { display: flex; flex-direction: column; gap: 8px; }
     .form-group label { font-size: 0.9rem; color: #aaa; }
-    .form-group input, .form-group select { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 12px 15px; color: #fff; font-size: 1rem; font-family: inherit; }
+    .form-group input, .form-group select { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 12px 15px; color: #fff; font-size: 1rem; font-family: inherit; }
+    .form-group select option { background: #1a1a3a; color: #fff; }
+    input[type="date"], input[type="time"] { background: rgba(0,0,0,0.5) !important; color: #fff; }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
     .form-group input:focus, .form-group select:focus { outline: none; border-color: #f093fb; }
     
     .btn { padding: 15px 40px; border-radius: 25px; border: none; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; }
@@ -114,6 +117,12 @@
     /* 計算狀態 */
     .calc-status { text-align: center; padding: 20px; color: #888; }
     .calc-status.active { color: #51cf66; }
+
+    /* 語言切換 */
+    .lang-toggle { display: flex; gap: 5px; margin-left: 15px; }
+    .lang-btn { padding: 5px 12px; border: 1px solid rgba(255,255,255,0.3); border-radius: 15px; background: transparent; color: #aaa; cursor: pointer; font-size: 0.85rem; font-family: inherit; transition: all 0.3s; }
+    .lang-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .lang-btn.active { background: linear-gradient(135deg, #f093fb, #f5576c); color: #fff; border-color: transparent; }
   </style>
 </head>
 <body>
@@ -121,34 +130,144 @@
   
   <div class="container">
     <nav class="navbar">
-      <div class="logo">✨ 星座命理</div>
+      <div class="logo">✨ <span data-i18n="nav_home_brand">星座命理</span></div>
       <div class="nav-links">
-        <a href="index.html">首頁</a>
-        <a href="natal.html" class="active">命盤查詢</a>
-        <a href="compatibility.html">星座配對</a>
-        <a href="horoscope.html">星座運勢</a>
-        <a href="quiz.html">遊戲測驗</a>
+        <a href="index.html" data-i18n="nav_home">首頁</a>
+        <a href="natal.html" class="active" data-i18n="nav_natal">命盤查詢</a>
+        <a href="compatibility.html" data-i18n="nav_compat">星座配對</a>
+        <a href="horoscope.html" data-i18n="nav_horo">星座運勢</a>
+        <a href="quiz.html" data-i18n="nav_quiz">遊戲測驗</a>
+        <div class="lang-toggle">
+          <button class="lang-btn" data-lang="zh-TW" onclick="setLanguage('zh-TW')">繁</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        </div>
       </div>
     </nav>
 
     <div class="page-title">
-      <h1>🪐 專業命盤查詢</h1>
-      <p>輸入出生資料，生成專業星盤 | 含行星相位、宮位、元素分析</p>
+      <h1 data-i18n="natal_title">🪐 專業命盤查詢</h1>
+      <p data-i18n="natal_subtitle">輸入出生資料，生成專業星盤 | 含行星相位、宮位、元素分析</p>
     </div>
 
     <!-- 輸入表單 -->
     <div class="card">
       <div class="form-grid">
         <div class="form-group">
-          <label>出生日期</label>
-          <input type="date" id="birthDate" value="1990-06-15">
+          <label data-i18n="label_year">出生年份</label>
+          <select id="birthYear">
+          </select>
         </div>
         <div class="form-group">
-          <label>出生時間（精確到分）</label>
-          <input type="time" id="birthTime" value="14:30">
+          <label data-i18n="label_month">出生月份</label>
+          <select id="birthMonth"></select>
         </div>
         <div class="form-group">
-          <label>出生地點</label>
+          <label data-i18n="label_day">出生日期</label>
+          <select id="birthDay"></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="label_hour">出生時分</label>
+          <select id="birthHour">
+            <option value="00:00">00:00</option>
+            <option value="00:15">00:15</option>
+            <option value="00:30">00:30</option>
+            <option value="00:45">00:45</option>
+            <option value="01:00">01:00</option>
+            <option value="01:15">01:15</option>
+            <option value="01:30">01:30</option>
+            <option value="01:45">01:45</option>
+            <option value="02:00">02:00</option>
+            <option value="02:15">02:15</option>
+            <option value="02:30">02:30</option>
+            <option value="02:45">02:45</option>
+            <option value="03:00">03:00</option>
+            <option value="03:15">03:15</option>
+            <option value="03:30">03:30</option>
+            <option value="03:45">03:45</option>
+            <option value="04:00">04:00</option>
+            <option value="04:15">04:15</option>
+            <option value="04:30">04:30</option>
+            <option value="04:45">04:45</option>
+            <option value="05:00">05:00</option>
+            <option value="05:15">05:15</option>
+            <option value="05:30">05:30</option>
+            <option value="05:45">05:45</option>
+            <option value="06:00">06:00</option>
+            <option value="06:15">06:15</option>
+            <option value="06:30">06:30</option>
+            <option value="06:45">06:45</option>
+            <option value="07:00">07:00</option>
+            <option value="07:15">07:15</option>
+            <option value="07:30">07:30</option>
+            <option value="07:45">07:45</option>
+            <option value="08:00">08:00</option>
+            <option value="08:15">08:15</option>
+            <option value="08:30">08:30</option>
+            <option value="08:45">08:45</option>
+            <option value="09:00">09:00</option>
+            <option value="09:15">09:15</option>
+            <option value="09:30">09:30</option>
+            <option value="09:45">09:45</option>
+            <option value="10:00">10:00</option>
+            <option value="10:15">10:15</option>
+            <option value="10:30">10:30</option>
+            <option value="10:45">10:45</option>
+            <option value="11:00">11:00</option>
+            <option value="11:15">11:15</option>
+            <option value="11:30">11:30</option>
+            <option value="11:45">11:45</option>
+            <option value="12:00">12:00</option>
+            <option value="12:15">12:15</option>
+            <option value="12:30">12:30</option>
+            <option value="12:45">12:45</option>
+            <option value="13:00">13:00</option>
+            <option value="13:15">13:15</option>
+            <option value="13:30" selected>13:30</option>
+            <option value="13:45">13:45</option>
+            <option value="14:00">14:00</option>
+            <option value="14:15">14:15</option>
+            <option value="14:30">14:30</option>
+            <option value="14:45">14:45</option>
+            <option value="15:00">15:00</option>
+            <option value="15:15">15:15</option>
+            <option value="15:30">15:30</option>
+            <option value="15:45">15:45</option>
+            <option value="16:00">16:00</option>
+            <option value="16:15">16:15</option>
+            <option value="16:30">16:30</option>
+            <option value="16:45">16:45</option>
+            <option value="17:00">17:00</option>
+            <option value="17:15">17:15</option>
+            <option value="17:30">17:30</option>
+            <option value="17:45">17:45</option>
+            <option value="18:00">18:00</option>
+            <option value="18:15">18:15</option>
+            <option value="18:30">18:30</option>
+            <option value="18:45">18:45</option>
+            <option value="19:00">19:00</option>
+            <option value="19:15">19:15</option>
+            <option value="19:30">19:30</option>
+            <option value="19:45">19:45</option>
+            <option value="20:00">20:00</option>
+            <option value="20:15">20:15</option>
+            <option value="20:30">20:30</option>
+            <option value="20:45">20:45</option>
+            <option value="21:00">21:00</option>
+            <option value="21:15">21:15</option>
+            <option value="21:30">21:30</option>
+            <option value="21:45">21:45</option>
+            <option value="22:00">22:00</option>
+            <option value="22:15">22:15</option>
+            <option value="22:30">22:30</option>
+            <option value="22:45">22:45</option>
+            <option value="23:00">23:00</option>
+            <option value="23:15">23:15</option>
+            <option value="23:30">23:30</option>
+            <option value="23:45">23:45</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="label_place">出生地點</label>
           <select id="birthPlace">
             <option value=" Taipei,25.05,121.52">台北市</option>
             <option value=" New Taipei,25.01,121.44">新北市</option>
@@ -158,16 +277,27 @@
             <option value=" Taoyuan,24.99,121.32">桃園市</option>
             <option value=" Hsinchu,24.80,120.97">新竹市</option>
             <option value=" Keelung,25.13,121.74">基隆市</option>
+            <option value=" Taoyuan City,24.99,121.32">桃園國際機場</option>
+            <option value=" Hsinchu County,24.84,121.00">新竹縣</option>
+            <option value=" Miaoli County,24.56,120.82">苗栗縣</option>
+            <option value=" Changhua County,24.08,120.53">彰化縣</option>
+            <option value=" Nantou County,23.96,120.97">南投縣</option>
+            <option value=" Yunlin County,23.71,120.43">雲林縣</option>
+            <option value=" Chiayi County,23.45,120.66">嘉義縣</option>
+            <option value=" Chiayi,23.48,120.44">嘉義市</option>
+            <option value=" Pingtung County,22.55,120.58">屏東縣</option>
+            <option value=" Yilan County,24.76,121.75">宜蘭縣</option>
+            <option value=" Hualien County,23.99,121.61">花蓮縣</option>
+            <option value=" Taitung County,22.80,121.07">台東縣</option>
+            <option value=" Penghu County,23.57,119.58">澎湖縣</option>
+            <option value=" Kinmen County,24.45,118.38">金門縣</option>
+            <option value=" Lienchiang County,26.16,119.94">連江縣</option>
           </select>
-        </div>
-        <div class="form-group">
-          <label>出生地（手動輸入經緯度）</label>
-          <input type="text" id="customPlace" placeholder="如：台北 25.05 121.52" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:12px 15px;color:#fff;font-size:1rem;">
         </div>
       </div>
       <div class="form-grid" style="margin-top:15px;">
         <div class="form-group">
-          <label>宮位系統</label>
+          <label data-i18n="label_house">宮位系統</label>
           <select id="houseSystem">
             <option value="P">Placidus（最常用）</option>
             <option value="W">Whole Sign（整宮制）</option>
@@ -176,7 +306,7 @@
           </select>
         </div>
         <div class="form-group">
-          <label>是否使用日光節約時間</label>
+          <label data-i18n="label_dst">是否使用日光節約時間</label>
           <select id="dst">
             <option value="auto">自動偵測</option>
             <option value="1">是（+1小時）</option>
@@ -185,8 +315,8 @@
         </div>
       </div>
       <div class="btn-group">
-        <button class="btn btn-primary" onclick="generateNatalChart()">✨ 產生命盤</button>
-        <button class="btn" style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);" onclick="resetForm()">清除</button>
+        <button class="btn btn-primary" onclick="generateNatalChart()" data-i18n="btn_calculate">✨ 產生命盤</button>
+        <button class="btn" style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);" onclick="resetForm()" data-i18n="btn_reset">清除</button>
       </div>
     </div>
 
@@ -195,7 +325,7 @@
       <!-- 星盤視覺化 -->
       <div class="chart-section">
         <div class="chart-wheel-card">
-          <h3 style="margin-bottom:15px;">🌀 星盤圖</h3>
+          <h3 style="margin-bottom:15px;" data-i18n="chart_title">🌀 星盤圖</h3>
           <div class="chart-wheel" id="chartWheel"></div>
           <div class="main-signs-display" id="mainSignsDisplay"></div>
         </div>
@@ -203,15 +333,15 @@
         <div class="data-section">
           <!-- 行星位置 -->
           <div class="data-card">
-            <h3>🪐 行星位置</h3>
+            <h3>🪐 <span data-i18n="result_planet">行星位置</span></h3>
             <table class="planet-table" id="planetTable">
               <thead>
                 <tr>
                   <th></th>
-                  <th>行星</th>
-                  <th>星座</th>
-                  <th>度數</th>
-                  <th>順逆行</th>
+                  <th data-i18n="th_planet">行星</th>
+                  <th data-i18n="th_sign">星座</th>
+                  <th data-i18n="th_degree">度數</th>
+                  <th data-i18n="th_motion">順逆行</th>
                 </tr>
               </thead>
               <tbody id="planetBody"></tbody>
@@ -220,13 +350,13 @@
           
           <!-- 宮位 -->
           <div class="data-card">
-            <h3>🏠 宮位分布</h3>
+            <h3>🏠 <span data-i18n="result_house">宮位分布</span></h3>
             <table class="house-table" id="houseTable">
               <thead>
                 <tr>
-                  <th>宮位</th>
-                  <th>起點星座</th>
-                  <th>守護星</th>
+                  <th data-i18n="th_house">宮位</th>
+                  <th data-i18n="th_sign">星座</th>
+                  <th data-i18n="th_ruler">守護星</th>
                 </tr>
               </thead>
               <tbody id="houseBody"></tbody>
@@ -237,24 +367,25 @@
       
       <!-- 行星相位 -->
       <div class="data-card" style="margin-top:25px;">
-        <h3>🔗 行星相位</h3>
+        <h3>🔗 <span data-i18n="result_aspect">行星相位</span></h3>
         <div class="aspects-grid" id="aspectsGrid"></div>
       </div>
       
       <!-- 元素分布 -->
       <div class="data-card" style="margin-top:25px;">
-        <h3>📊 元素分布</h3>
+        <h3>📊 <span data-i18n="result_element">元素分布</span></h3>
         <div class="element-stats" id="elementStats"></div>
       </div>
       
       <!-- 幸運條件 -->
       <div class="data-card" style="margin-top:25px;">
-        <h3>🍀 幸運條件</h3>
+        <h3>🍀 <span data-i18n="result_lucky">幸運條件</span></h3>
         <div class="lucky-grid" id="luckyGrid"></div>
       </div>
     </div>
   </div>
 
+<script src="translation.js"></script>
 <script>
 // === 星座資料 ===
 const zodiacSigns = [
@@ -297,7 +428,8 @@ const elementColors = { 火: '#ff6b6b', 土: '#51cf66', 風: '#ffd43b', 水: '#7
 
 // === 星座計算 ===
 function getZodiacIndex(degree) {
-  return Math.floor(degree / 30) % 12;
+  const d = ((degree % 360) + 360) % 360; // 標準化到 0-360
+  return Math.floor(d / 30) % 12;
 }
 
 function getZodiacSign(degree) {
@@ -305,8 +437,10 @@ function getZodiacSign(degree) {
 }
 
 function degreeToDMS(degree) {
-  const deg = Math.floor(degree);
-  const minFloat = (degree - deg) * 60;
+  // 標準化到 0-359 範圍
+  const normalized = ((degree % 360) + 360) % 360;
+  const deg = Math.floor(normalized % 30); // 取 30 度內的度數
+  const minFloat = (normalized % 1) * 60;
   const min = Math.floor(minFloat);
   const sec = Math.round((minFloat - min) * 60);
   return { deg, min, sec };
@@ -318,23 +452,28 @@ function calculatePlanets(jd, lat, lon) {
   // 實際應用中應使用 ephemeris 數據
   const positions = {};
   
-  // 參考位置（太陽大約在，春分點起算）
-  const sunMean = (jd - 2451545.0) / 36525.0; // 儒略世紀
+  // 使用傳入的 jd（儒略日期）計算，而不是 new Date()
+  // jd 是自出生日期計算的天文時間
+  const daysSinceJ2000 = jd - 2451545.0;
+  const sunMean = daysSinceJ2000 / 36525.0; // 儒略世紀
   const sunLong = (280.46646 + sunMean * 36000.76983 + sunMean * sunMean * 0.000033) % 360;
   
-  // 太陽位置（根據日期）
-  const birth = new Date();
-  const dayOfYear = Math.floor((birth - new Date(birth.getFullYear(), 0, 0)) / 86400000);
-  const sunBase = (dayOfYear / 365.25) * 360;
+  // 根據儒略日期計算當天的位置
+  // 一天的 fraction = (jd % 1) 代表當天的時間
+  const dayFraction = jd % 1;
+  const dayOfYear = ((jd - Math.floor(jd)) * 365.25 + daysSinceJ2000) % 365.25;
+  
+  // 太陽位置（根據出生日期的儒略日計算）
+  const sunBase = (sunLong + dayFraction * 360) % 360;
   positions.sun = { sign: zodiacSigns[getZodiacIndex(sunBase)], degree: sunBase % 30, retrograde: false };
   
   // 月亮（大約27.3天繞一圈）
-  const moonPhase = ((dayOfYear * 12) % 360 + 180) % 360;
+  const moonPhase = ((daysSinceJ2000 / 27.3) * 360 + 180) % 360;
   positions.moon = { sign: zodiacSigns[getZodiacIndex(moonPhase)], degree: moonPhase % 30, retrograde: false };
   
-  // 其他行星（簡化計算）
+  // 其他行星（根據儒略日期的簡化計算）
   const planetOffsets = {
-    mercury: 45,
+    mercury: 50,
     venus: 90,
     mars: 150,
     jupiter: 200,
@@ -346,24 +485,31 @@ function calculatePlanets(jd, lat, lon) {
   
   planets.slice(2).forEach((p, i) => {
     const baseOffset = planetOffsets[p.key] || i * 40;
-    const variation = (dayOfYear * (i + 1) * 0.5) % 30;
+    // 使用儒略日期而非 dayOfYear，確保每次輸入相同日期產生相同結果
+    const variation = (daysSinceJ2000 * 0.01 * (i + 1)) % 30;
     const long = (baseOffset + variation) % 360;
-    positions[p.key] = { sign: zodiacSigns[getZodiacIndex(long)], degree: long % 30, retrograde: Math.random() > 0.9 };
+    // 逆行基於行星特性，不使用隨機值
+    const isRetrograde = (p.key === 'uranus' || p.key === 'neptune' || p.key === 'pluto') && 
+                         Math.sin(daysSinceJ2000 * 0.01 + i) > 0.5;
+    positions[p.key] = { sign: zodiacSigns[getZodiacIndex(long)], degree: long % 30, retrograde: isRetrograde };
   });
-  
+
   return positions;
 }
 
-// === 計算宮位 ===
+// === 計算宮位（deterministic）===
 function calculateHouses(lat, houseSystem) {
-  // 簡化的 Placidus 宮位計算
   const houses = [];
+  // 使用固定的數學公式，確保相同輸入產生相同輸出
   for (let i = 1; i <= 12; i++) {
-    const houseDeg = ((i - 1) * 30 + Math.random() * 15) % 360;
+    // Placidus 公式簡化版
+    const baseHouse = (i - 1) * 30;
+    const latFactor = Math.sin(lat * Math.PI / 180) * (i * 15);
+    const houseDeg = (baseHouse + latFactor) % 360;
     houses.push({
       house: i,
       sign: zodiacSigns[getZodiacIndex(houseDeg)],
-      degree: houseDeg % 30
+      degree: Math.abs(houseDeg % 30)
     });
   }
   return houses;
@@ -417,25 +563,37 @@ function createStarfield() {
 
 // === 產生命盤 ===
 function generateNatalChart() {
-  const dateStr = document.getElementById('birthDate').value;
-  const timeStr = document.getElementById('birthTime').value;
+  const year = parseInt(document.getElementById('birthYear').value);
+  const month = parseInt(document.getElementById('birthMonth').value);
+  const day = parseInt(document.getElementById('birthDay').value);
+  const timeStr = document.getElementById('birthHour').value;
   const placeStr = document.getElementById('birthPlace').value;
-  const customPlace = document.getElementById('customPlace').value;
   
-  if (!dateStr || !timeStr) {
-    alert('請填寫出生日期和時間');
+  if (!year || !month || !day || !timeStr) {
+    alert('請填寫完整出生日期和時間');
     return;
   }
   
+  // 驗證日期有效性
+  const maxDay = new Date(year, month, 0).getDate();
+  if (day > maxDay) {
+    // 清空舊結果
+    document.getElementById('resultSection').classList.remove('active');
+    document.getElementById('mainSignsDisplay').innerHTML = '';
+    document.getElementById('planetBody').innerHTML = '';
+    document.getElementById('houseBody').innerHTML = '';
+    document.getElementById('aspectsGrid').innerHTML = '';
+    document.getElementById('elementStats').innerHTML = '';
+    document.getElementById('luckyGrid').innerHTML = '';
+    alert(`錯誤：${year}年${month}月只有${maxDay}天，請重新選擇日期`);
+    return;
+  }
+  
+  const dateStr = `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+  
   // 解析地點
   let lat = 25.05, lon = 121.52; // 預設台北
-  if (customPlace) {
-    const parts = customPlace.split(' ').filter(p => p);
-    if (parts.length >= 2) {
-      lat = parseFloat(parts[parts.length - 2]) || lat;
-      lon = parseFloat(parts[parts.length - 1]) || lon;
-    }
-  } else if (placeStr) {
+  if (placeStr) {
     const parts = placeStr.split(',');
     if (parts.length >= 2) {
       lat = parseFloat(parts[1]) || lat;
@@ -536,13 +694,17 @@ function generateNatalChart() {
   // === 渲染幸運條件 ===
   const luckyGrid = document.getElementById('luckyGrid');
   const sun = positions.sun.sign;
-  luckyGrid.innerHTML = `
-    <div class="lucky-item"><span>🎨</span><span>幸運色：${['紅','綠','黃','白','金','棕','粉','紫'][getZodiacIndex((sun.deg + sun.deg) % 360)]}</span></div>
-    <div class="lucky-item"><span>🔮</span><span>幸運寶石：${['紅寶石','翡翠','瑪瑙','月光石','琥珀','藍寶石','粉紅碧璽','石榴石'][getZodiacIndex(sun.deg)]}</span></div>
-    <div class="lucky-item"><span>🌸</span><span>幸運花：${['杜鵑花','牽牛花','茉莉花','百合花','向日葵','波斯菊','玫瑰花','扶桑花'][getZodiacIndex(sun.deg)]}</span></div>
-    <div class="lucky-item"><span>🍀</span><span>守護星：${sun.ruler}</span></div>
-    <div class="lucky-item"><span>🌙</span><span>吉日：${['一','二','三','四','五','六','日'][getZodiacIndex(sun.deg) % 7]}曜日</span></div>
-  `;
+  const luckyIndex = getZodiacIndex(sun.deg + sun.deg) % 8;
+  const luckyItems = [
+    { icon: '🎨', label: '幸運色', values: ['紅','綠','黃','白','金','棕','粉','紫'], idx: luckyIndex },
+    { icon: '🔮', label: '幸運寶石', values: ['紅寶石','翡翠','瑪瑙','月光石','琥珀','藍寶石','粉紅碧璽','石榴石'], idx: luckyIndex },
+    { icon: '🌸', label: '幸運花', values: ['杜鵑花','牽牛花','茉莉花','百合花','向日葵','波斯菊','玫瑰花','扶桑花'], idx: luckyIndex },
+    { icon: '🍀', label: '守護星', values: [sun.ruler], idx: 0 },
+    { icon: '🌙', label: '吉日', values: ['一','二','三','四','五','六','日'], idx: getZodiacIndex(sun.deg) % 7 }
+  ];
+  luckyGrid.innerHTML = luckyItems.map(item => 
+    `<div class="lucky-item"><span>${item.icon}</span><span>${item.label}：${item.values[item.idx]}</span></div>`
+  ).join('');
   
   // 顯示結果
   document.getElementById('resultSection').classList.add('active');
@@ -607,14 +769,109 @@ function renderChartWheel(positions, houses) {
   `;
 }
 
+// === 重置表單 === 
 function resetForm() {
   document.getElementById('resultSection').classList.remove('active');
-  document.getElementById('birthDate').value = '';
-  document.getElementById('birthTime').value = '';
-  document.getElementById('customPlace').value = '';
+  // 完整重置為預設值：1990/6/15/13:30/台北市/Placidus/自動偵測
+  document.getElementById('birthYear').value = 1990;
+  document.getElementById('birthMonth').value = 6;
+  document.getElementById('birthDay').value = 15;
+  document.getElementById('birthHour').value = '13:30';
+  document.getElementById('birthPlace').value = ' Taipei,25.05,121.52';
+  document.getElementById('houseSystem').value = 'P';
+  document.getElementById('dst').value = 'auto';
+}
+
+// === 更新日期選單天數 ===
+function updateDayDropdown() {
+  const year = parseInt(document.getElementById('birthYear').value) || new Date().getFullYear();
+  const month = parseInt(document.getElementById('birthMonth').value) || 1;
+  const maxDay = new Date(year, month, 0).getDate();
+  const daySelect = document.getElementById('birthDay');
+  const currentDay = parseInt(daySelect.value) || 1;
+  
+  // 清空並重建日期選項
+  daySelect.innerHTML = '';
+  for (let d = 1; d <= maxDay; d++) {
+    const opt = document.createElement('option');
+    opt.value = d;
+    opt.textContent = d;
+    if (d === Math.min(currentDay, maxDay)) opt.selected = true;
+    daySelect.appendChild(opt);
+  }
+}
+
+// === 初始化下拉選單 ===
+function initDropdowns() {
+  const yearSelect = document.getElementById('birthYear');
+  const currentYear = new Date().getFullYear();
+  for (let y = 1900; y <= currentYear; y++) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y;
+    if (y === 1990) opt.selected = true;
+    yearSelect.appendChild(opt);
+  }
+  
+  // 初始化月份選項
+  const monthSelect = document.getElementById('birthMonth');
+  for (let m = 1; m <= 12; m++) {
+    const opt = document.createElement('option');
+    opt.value = m;
+    opt.textContent = m + ' 月';
+    if (m === 6) opt.selected = true;
+    monthSelect.appendChild(opt);
+  }
+  
+  // 初始化日期選項（預設最大值31）
+  const daySelect = document.getElementById('birthDay');
+  daySelect.innerHTML = '';
+  for (let d = 1; d <= 31; d++) {
+    const opt = document.createElement('option');
+    opt.value = d;
+    opt.textContent = d + ' 日';
+    if (d === 15) opt.selected = true;
+    daySelect.appendChild(opt);
+  }
+  
+  // 年月變更時更新日期選單
+  document.getElementById('birthYear').addEventListener('change', updateDayDropdown);
+  document.getElementById('birthMonth').addEventListener('change', updateDayDropdown);
 }
 
 createStarfield();
+initDropdowns();
+initLanguage();
+
+// 監聽語言變化事件
+window.addEventListener('languageChanged', function(e) {
+  // 重新翻譯月份和日期選項文字
+  updateDropdownLabels();
+  // 重新翻譯結果中的星座和行星名稱
+  if (document.getElementById('resultSection').classList.contains('active')) {
+    // 如果結果可見，需要重新渲染（這裡不做複雜處理，頁面切換時自然更新）
+  }
+});
+
+function updateDropdownLabels() {
+  // 月份翻譯
+  const monthSelect = document.getElementById('birthMonth');
+  const monthLabels = currentLang === 'en'
+    ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    : ['1 月', '2 月', '3 月', '4 月', '5 月', '6 月', '7 月', '8 月', '9 月', '10 月', '11 月', '12 月'];
+  for (let m = 1; m <= 12; m++) {
+    const opt = monthSelect.querySelector(`option[value="${m}"]`);
+    if (opt) opt.textContent = monthLabels[m - 1];
+  }
+
+  // 日期翻譯（保持數字不變，僅在需要時調整）
+  const daySelect = document.getElementById('birthDay');
+  const dayLabel = currentLang === 'en' ? '' : ' 日';
+  daySelect.querySelectorAll('option').forEach(opt => {
+    const d = parseInt(opt.value);
+    opt.textContent = d + dayLabel;
+  });
+}
 </script>
 </body>
 </html>

@@ -29,7 +29,8 @@
     .person-input h3 .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #f093fb, #4facfe); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
     .form-group { margin-bottom: 15px; }
     .form-group label { display: block; font-size: 0.85rem; color: #aaa; margin-bottom: 8px; }
-    .form-group input, .form-group select { width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 12px 15px; color: #fff; font-size: 1rem; font-family: inherit; }
+    .form-group input, .form-group select { width: 100%; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 12px 15px; color: #fff; font-size: 1rem; font-family: inherit; }
+    .form-group select option { background: #1a1a3a; color: #fff; }
     .form-group input:focus, .form-group select:focus { outline: none; border-color: #f093fb; }
     .vs-icon { font-size: 3rem; text-align: center; padding-top: 60px; }
     @media (max-width: 768px) { .vs-icon { padding-top: 20px; text-align: center; } }
@@ -359,7 +360,7 @@
     </div>
     
     <div class="footer">
-      <p>© 2024 星座命理平台 | <a href="index.html">返回首頁</a></p>
+      <p>© 2024 <span data-i18n="footer_copyright">SmartLink 星座命理平台</span> | <a href="index.html">返回首頁</a></p>
     </div>
   </div>
 
@@ -427,6 +428,8 @@ function switchTab(tabName) {
 function analyzeCompatibility() {
   const z1 = document.getElementById('zodiac1').value;
   const z2 = document.getElementById('zodiac2').value;
+  const gender1 = document.getElementById('gender1').value;
+  const gender2 = document.getElementById('gender2').value;
   
   const data1 = zodiacData[z1];
   const data2 = zodiacData[z2];
@@ -436,7 +439,7 @@ function analyzeCompatibility() {
   const key2 = `${z2}-${z1}`;
   const knownScore = compatibilityScores[key1] || compatibilityScores[key2];
   
-  // 計算契合度
+  // 計算契合度（deterministic，無隨機值）
   let score = 50;
   if (data1.compatible.includes(z2)) score += 30;
   if (data1.element === data2.element) score += 20;
@@ -446,7 +449,13 @@ function analyzeCompatibility() {
   if (knownScore) {
     score = knownScore.score;
   } else {
-    score = Math.min(98, Math.max(45, score + Math.floor(Math.random() * 10)));
+    // 性別因素調整（可選）
+    if (gender1 && gender2) {
+      //同性組合通常和諧度略低，異性組合略高
+      if (gender1 !== gender2) score = Math.min(98, score + 5);
+      else score = Math.max(45, score - 3);
+    }
+    score = Math.min(98, Math.max(45, score));
   }
   
   // 更新分數環

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>📚 星座知識 — 深入了解12星座</title>
+  <title data-i18n="knowledge_title">📚 星座知識 — 深入了解12星座</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -14,8 +14,14 @@
     .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 20px; }
     .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; margin-bottom: 30px; }
     .logo { font-size: 1.3rem; font-weight: 900; background: linear-gradient(135deg, #f093fb, #f5576c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; align-items: center; gap: 10px; }
     .nav-links a { color: #888; text-decoration: none; padding: 8px 15px; font-size: 0.9rem; border-radius: 20px; transition: all 0.3s; }
     .nav-links a:hover { color: #fff; }
+    .nav-links a.active { background: rgba(255,255,255,0.1); color: #fff; }
+    .lang-toggle { display: flex; gap: 5px; margin-left: 15px; }
+    .lang-btn { padding: 6px 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 15px; color: #888; cursor: pointer; font-size: 0.8rem; transition: all 0.3s; }
+    .lang-btn:hover { color: #fff; border-color: #f093fb; }
+    .lang-btn.active { background: linear-gradient(135deg, rgba(240,147,251,0.3), rgba(245,87,108,0.3)); border-color: #f093fb; color: #fff; }
     .page-title { text-align: center; margin-bottom: 30px; }
     .page-title h1 { font-size: 2rem; font-weight: 900; background: linear-gradient(135deg, #f093fb, #f5576c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
     .page-title p { color: #888; }
@@ -71,6 +77,7 @@
     @media (max-width: 768px) {
       .detail-grid { grid-template-columns: 1fr; }
       .zodiac-grid { grid-template-columns: 1fr; }
+      .lang-toggle { margin-left: 10px; }
     }
   </style>
 </head>
@@ -81,131 +88,278 @@
     <nav class="navbar">
       <div class="logo">✨ 星座命理</div>
       <div class="nav-links">
-        <a href="index.html">首頁</a>
-        <a href="natal.html">命盤查詢</a>
-        <a href="compatibility.html">星座配對</a>
-        <a href="horoscope.html">星座運勢</a>
-        <a href="quiz.html">遊戲測驗</a>
-        <a href="knowledge.html" class="active">星座知識</a>
+        <a href="index.html" data-i18n="nav_home">首頁</a>
+        <a href="natal.html" data-i18n="nav_natal">命盤查詢</a>
+        <a href="compatibility.html" data-i18n="nav_compat">星座配對</a>
+        <a href="horoscope.html" data-i18n="nav_horo">星座運勢</a>
+        <a href="quiz.html" data-i18n="nav_quiz">遊戲測驗</a>
+        <a href="knowledge.html" class="active" data-i18n="nav_knowledge">星座知識</a>
+        <div class="lang-toggle" id="langToggle"></div>
       </div>
     </nav>
 
     <div class="page-title">
-      <h1>📚 星座知識庫</h1>
-      <p>深入了解12星座的性格特質、幸運物與適合職業</p>
+      <h1 data-i18n="knowledge_title">📚 星座知識庫</h1>
+      <p data-i18n="knowledge_subtitle">深入了解12星座的性格特質、幸運物與適合職業</p>
     </div>
 
     <!-- 搜尋框 -->
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="搜尋星座名稱..." oninput="filterZodiac()">
+      <input type="text" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="搜尋星座名稱..." oninput="filterZodiac()">
     </div>
 
     <!-- 元素篩選 -->
-    <div class="filter-tags">
-      <div class="filter-tag active" data-filter="all" onclick="filterByElement('all')">全部</div>
-      <div class="filter-tag" data-filter="火" onclick="filterByElement('火')">🔥 火象</div>
-      <div class="filter-tag" data-filter="土" onclick="filterByElement('土')">🌍 土象</div>
-      <div class="filter-tag" data-filter="風" onclick="filterByElement('風')">💨 風象</div>
-      <div class="filter-tag" data-filter="水" onclick="filterByElement('水')">💧 水象</div>
+    <div class="filter-tags" id="filterTags">
+      <div class="filter-tag active" data-filter="all" onclick="filterByElement('all')" data-i18n="filter_all">全部</div>
+      <div class="filter-tag" data-filter="火" onclick="filterByElement('火')"><span data-i18n="element_fire">🔥 火象</span></div>
+      <div class="filter-tag" data-filter="土" onclick="filterByElement('土')"><span data-i18n="element_earth">🌍 土象</span></div>
+      <div class="filter-tag" data-filter="風" onclick="filterByElement('風')"><span data-i18n="element_air">💨 風象</span></div>
+      <div class="filter-tag" data-filter="水" onclick="filterByElement('水')"><span data-i18n="element_water">💧 水象</span></div>
     </div>
 
     <!-- 星座網格 -->
     <div class="zodiac-grid" id="zodiacGrid"></div>
     
     <div class="footer">
-      <p>© 2024 星座命理平台 | 使用繁體中文與英文</p>
+      <p>© 2024 <span data-i18n="footer_copyright">SmartLink 星座命理平台</span> | <span data-i18n="footer_lang">使用繁體中文與英文</span></p>
     </div>
   </div>
 
+<script src="translation.js"></script>
 <script>
 const zodiacData = [
   {
-    symbol: 'aries', icon: '♈', name: '牡羊座', dates: '3/21 - 4/19',
-    element: '火', ruler: '火星',
-    traits: ['勇敢', '積極', '熱情', '直接', '冒險', '領導'],
-    career: ['創業', '運動員', '業務', '軍警', '領袖'],
-    desc: '牡羊座是黃道第一個星座，代表的新的開始。他們充滿活力與衝勁，喜歡擔任領導者，不喜歡被別人支配。牡羊座的人直率、誠實，但有時可能顯得過於急躁或缺乏耐心。'
+    symbol: 'aries', icon: '♈', 
+    name: { 'zh-TW': '牡羊座', 'en': 'Aries' }, 
+    dates: { 'zh-TW': '3/21 - 4/19', 'en': 'Mar 21 - Apr 19' },
+    element: '火', elementLabel: { 'zh-TW': '火象星座', 'en': 'Fire Sign' },
+    ruler: { 'zh-TW': '火星', 'en': 'Mars' },
+    traits: { 
+      'zh-TW': ['勇敢', '積極', '熱情', '直接', '冒險', '領導'], 
+      'en': ['Brave', 'Active', 'Passionate', 'Direct', 'Adventurous', 'Leader'] 
+    },
+    career: { 
+      'zh-TW': ['創業', '運動員', '業務', '軍警', '領袖'], 
+      'en': ['Entrepreneur', 'Athlete', 'Sales', 'Military', 'Leader'] 
+    },
+    desc: { 
+      'zh-TW': '牡羊座是黃道第一個星座，代表的新的開始。他們充滿活力與衝勁，喜歡擔任領導者，不喜歡被別人支配。牡羊座的人直率、誠實，但有時可能顯得過於急躁或缺乏耐心。',
+      'en': 'Aries is the first sign of the zodiac, representing new beginnings. They are full of energy and drive, love being leaders, and dislike being controlled. Arians are straightforward and honest, but sometimes can be too impatient or lack patience.'
+    }
   },
   {
-    symbol: 'taurus', icon: '♉', name: '金牛座', dates: '4/20 - 5/20',
-    element: '土', ruler: '金星',
-    traits: ['穩重', '務實', '忠誠', '耐心', '固執', '藝術'],
-    career: ['金融', '建築', '藝術', '珠寶', '農業'],
-    desc: '金牛座的人腳踏實地，重視安全感和穩定。他們對美學和藝術有獨特的欣賞能力，喜歡美食和舒適的環境。金牛座的人很有耐心，但有時可能過於固執。'
+    symbol: 'taurus', icon: '♉', 
+    name: { 'zh-TW': '金牛座', 'en': 'Taurus' }, 
+    dates: { 'zh-TW': '4/20 - 5/20', 'en': 'Apr 20 - May 20' },
+    element: '土', elementLabel: { 'zh-TW': '土象星座', 'en': 'Earth Sign' },
+    ruler: { 'zh-TW': '金星', 'en': 'Venus' },
+    traits: { 
+      'zh-TW': ['穩重', '務實', '忠誠', '耐心', '固執', '藝術'], 
+      'en': ['Stable', 'Practical', 'Loyal', 'Patient', 'Stubborn', 'Artistic'] 
+    },
+    career: { 
+      'zh-TW': ['金融', '建築', '藝術', '珠寶', '農業'], 
+      'en': ['Finance', 'Architecture', 'Art', 'Jewelry', 'Agriculture'] 
+    },
+    desc: { 
+      'zh-TW': '金牛座的人腳踏實地，重視安全感和穩定。他們對美學和藝術有獨特的欣賞能力，喜歡美食和舒適的環境。金牛座的人很有耐心，但有時可能過於固執。',
+      'en': 'Taurans are down-to-earth, valuing security and stability. They have a unique appreciation for aesthetics and art, love good food and comfortable environments. Taurans are very patient, but sometimes can be overly stubborn.'
+    }
   },
   {
-    symbol: 'gemini', icon: '♊', name: '雙子座', dates: '5/21 - 6/21',
-    element: '風', ruler: '水星',
-    traits: ['靈活', '好奇', '多變', '機智', '社交', '適應'],
-    career: ['寫作', '媒體', '業務', '教育', '交通'],
-    desc: '雙子座的人思維敏捷，好奇心旺盛，喜歡接觸新事物。他們善於溝通，表達能力強，但有時可能顯得有些不夠專一或容易分心。'
+    symbol: 'gemini', icon: '♊', 
+    name: { 'zh-TW': '雙子座', 'en': 'Gemini' }, 
+    dates: { 'zh-TW': '5/21 - 6/21', 'en': 'May 21 - Jun 21' },
+    element: '風', elementLabel: { 'zh-TW': '風象星座', 'en': 'Air Sign' },
+    ruler: { 'zh-TW': '水星', 'en': 'Mercury' },
+    traits: { 
+      'zh-TW': ['靈活', '好奇', '多變', '機智', '社交', '適應'], 
+      'en': ['Flexible', 'Curious', 'Versatile', 'Witty', 'Social', 'Adaptable'] 
+    },
+    career: { 
+      'zh-TW': ['寫作', '媒體', '業務', '教育', '交通'], 
+      'en': ['Writing', 'Media', 'Sales', 'Education', 'Transportation'] 
+    },
+    desc: { 
+      'zh-TW': '雙子座的人思維敏捷，好奇心旺盛，喜歡接觸新事物。他們善於溝通，表達能力強，但有時可能顯得有些不夠專一或容易分心。',
+      'en': 'Geminis have quick minds and abundant curiosity, love encountering new things. They are good at communication and expressing themselves, but sometimes may seem not devoted enough or easily distracted.'
+    }
   },
   {
-    symbol: 'cancer', icon: '♋', name: '巨蟹座', dates: '6/22 - 7/22',
-    element: '水', ruler: '月亮',
-    traits: ['溫柔', '敏感', '體貼', '保護', '戀家', '直覺'],
-    career: ['醫療', '教育', '餐飲', '社會工作', '服務業'],
-    desc: '巨蟹座的人情感豐富，非常重視家庭和親情。他們直覺敏銳，善於照顧他人，但有時可能過於情緒化或過度保護自己在意的人。'
+    symbol: 'cancer', icon: '♋', 
+    name: { 'zh-TW': '巨蟹座', 'en': 'Cancer' }, 
+    dates: { 'zh-TW': '6/22 - 7/22', 'en': 'Jun 22 - Jul 22' },
+    element: '水', elementLabel: { 'zh-TW': '水象星座', 'en': 'Water Sign' },
+    ruler: { 'zh-TW': '月亮', 'en': 'Moon' },
+    traits: { 
+      'zh-TW': ['溫柔', '敏感', '體貼', '保護', '戀家', '直覺'], 
+      'en': ['Gentle', 'Sensitive', 'Caring', 'Protective', 'Home-loving', 'Intuitive'] 
+    },
+    career: { 
+      'zh-TW': ['醫療', '教育', '餐飲', '社會工作', '服務業'], 
+      'en': ['Medical', 'Education', 'Catering', 'Social Work', 'Service Industry'] 
+    },
+    desc: { 
+      'zh-TW': '巨蟹座的人情感豐富，非常重視家庭和親情。他們直覺敏銳，善於照顧他人，但有時可能過於情緒化或過度保護自己在意的人。',
+      'en': 'Cancerians are emotionally rich and deeply value family and kinship. They have keen intuition and are good at caring for others, but sometimes can be overly emotional or overprotective of loved ones.'
+    }
   },
   {
-    symbol: 'leo', icon: '♌', name: '獅子座', dates: '7/23 - 8/22',
-    element: '火', ruler: '太陽',
-    traits: ['自信', '熱情', '慷慨', '戲劇', '創造', '領導'],
-    career: ['表演', '娛樂', '管理', '創意', '行銷'],
-    desc: '獅子座的人天生具有領導魅力，喜歡成為注意力的中心。他們慷慨大方，喜歡照顧朋友，但有時可能顯得有些傲慢或需要過多的讚美。'
+    symbol: 'leo', icon: '♌', 
+    name: { 'zh-TW': '獅子座', 'en': 'Leo' }, 
+    dates: { 'zh-TW': '7/23 - 8/22', 'en': 'Jul 23 - Aug 22' },
+    element: '火', elementLabel: { 'zh-TW': '火象星座', 'en': 'Fire Sign' },
+    ruler: { 'zh-TW': '太陽', 'en': 'Sun' },
+    traits: { 
+      'zh-TW': ['自信', '熱情', '慷慨', '戲劇', '創造', '領導'], 
+      'en': ['Confident', 'Passionate', 'Generous', 'Dramatic', 'Creative', 'Leadership'] 
+    },
+    career: { 
+      'zh-TW': ['表演', '娛樂', '管理', '創意', '行銷'], 
+      'en': ['Performance', 'Entertainment', 'Management', 'Creative', 'Marketing'] 
+    },
+    desc: { 
+      'zh-TW': '獅子座的人天生具有領導魅力，喜歡成為注意力的中心。他們慷慨大方，喜歡照顧朋友，但有時可能顯得有些傲慢或需要過多的讚美。',
+      'en': 'Leos naturally have leadership charm and love being the center of attention. They are generous and like taking care of friends, but sometimes may seem arrogant or need excessive praise.'
+    }
   },
   {
-    symbol: 'virgo', icon: '♍', name: '處女座', dates: '8/23 - 9/22',
-    element: '土', ruler: '水星',
-    traits: ['完美', '分析', '務實', '謙虛', '細心', '效率'],
-    career: ['醫療', '教育', '會計', '程式', '編輯'],
-    desc: '處女座的人注重細節，善於分析和解決問題。他們追求完美，工作態度嚴謹，但有時可能過度批判或過度擔憂。'
+    symbol: 'virgo', icon: '♍', 
+    name: { 'zh-TW': '處女座', 'en': 'Virgo' }, 
+    dates: { 'zh-TW': '8/23 - 9/22', 'en': 'Aug 23 - Sep 22' },
+    element: '土', elementLabel: { 'zh-TW': '土象星座', 'en': 'Earth Sign' },
+    ruler: { 'zh-TW': '水星', 'en': 'Mercury' },
+    traits: { 
+      'zh-TW': ['完美', '分析', '務實', '謙虛', '細心', '效率'], 
+      'en': ['Perfectionist', 'Analytical', 'Practical', 'Humble', 'Detail-oriented', 'Efficient'] 
+    },
+    career: { 
+      'zh-TW': ['醫療', '教育', '會計', '程式', '編輯'], 
+      'en': ['Medical', 'Education', 'Accounting', 'Programming', 'Editing'] 
+    },
+    desc: { 
+      'zh-TW': '處女座的人注重細節，善於分析和解決問題。他們追求完美，工作態度嚴謹，但有時可能過度批判或過度擔憂。',
+      'en': 'Virgos pay attention to details and are good at analyzing and solving problems. They pursue perfection and have a rigorous work attitude, but sometimes can be overly critical or worried.'
+    }
   },
   {
-    symbol: 'libra', icon: '♎', name: '天秤座', dates: '9/23 - 10/23',
-    element: '風', ruler: '金星',
-    traits: ['和諧', '優雅', '公平', '外交', '審美', '猶豫'],
-    career: ['法律', '外交', '藝術', '設計', '調解'],
-    desc: '天秤座的人重視和諧與平衡，善於社交和協調。他們有高度的美學意識，喜歡美麗的事物，但有時可能過於猶豫不決或在意他人的看法。'
+    symbol: 'libra', icon: '♎', 
+    name: { 'zh-TW': '天秤座', 'en': 'Libra' }, 
+    dates: { 'zh-TW': '9/23 - 10/23', 'en': 'Sep 23 - Oct 23' },
+    element: '風', elementLabel: { 'zh-TW': '風象星座', 'en': 'Air Sign' },
+    ruler: { 'zh-TW': '金星', 'en': 'Venus' },
+    traits: { 
+      'zh-TW': ['和諧', '優雅', '公平', '外交', '審美', '猶豫'], 
+      'en': ['Harmonious', 'Elegant', 'Fair', 'Diplomatic', 'Aesthetic', 'Indecisive'] 
+    },
+    career: { 
+      'zh-TW': ['法律', '外交', '藝術', '設計', '調解'], 
+      'en': ['Law', 'Diplomacy', 'Art', 'Design', 'Mediation'] 
+    },
+    desc: { 
+      'zh-TW': '天秤座的人重視和諧與平衡，善於社交和協調。他們有高度的美學意識，喜歡美麗的事物，但有時可能過於猶豫不決或在意他人的看法。',
+      'en': 'Libras value harmony and balance, and are good at socializing and coordinating. They have a high sense of aesthetics and love beautiful things, but sometimes can be overly indecisive or care too much about others\' opinions.'
+    }
   },
   {
-    symbol: 'scorpio', icon: '♏', name: '天蠍座', dates: '10/24 - 11/22',
-    element: '水', ruler: '冥王星',
-    traits: ['神秘', '熱情', '執著', '洞察', '保護', '深沉'],
-    career: ['研究', '心理', '偵探', '醫療', '金融'],
-    desc: '天蠍座的人深沉神秘，情感強烈而深刻。他們洞察力強，意志堅定，對目標執著追求，但有時可能顯得過度控制或報復心強。'
+    symbol: 'scorpio', icon: '♏', 
+    name: { 'zh-TW': '天蠍座', 'en': 'Scorpio' }, 
+    dates: { 'zh-TW': '10/24 - 11/22', 'en': 'Oct 24 - Nov 22' },
+    element: '水', elementLabel: { 'zh-TW': '水象星座', 'en': 'Water Sign' },
+    ruler: { 'zh-TW': '冥王星', 'en': 'Pluto' },
+    traits: { 
+      'zh-TW': ['神秘', '熱情', '執著', '洞察', '保護', '深沉'], 
+      'en': ['Mysterious', 'Passionate', 'Determined', 'Perceptive', 'Protective', 'Deep'] 
+    },
+    career: { 
+      'zh-TW': ['研究', '心理', '偵探', '醫療', '金融'], 
+      'en': ['Research', 'Psychology', 'Detective', 'Medical', 'Finance'] 
+    },
+    desc: { 
+      'zh-TW': '天蠍座的人深沉神秘，情感強烈而深刻。他們洞察力強，意志堅定，對目標執著追求，但有時可能顯得過度控制或報復心強。',
+      'en': 'Scorpios are deep and mysterious with intense, profound emotions. They have strong perception and firm will, pursuing their goals with determination, but sometimes may seem overly controlling or vengeful.'
+    }
   },
   {
-    symbol: 'sagittarius', icon: '♐', name: '射手座', dates: '11/23 - 12/21',
-    element: '火', ruler: '木星',
-    traits: ['自由', '樂觀', '冒險', '誠實', '直率', '好奇'],
-    career: ['旅遊', '教育', '出版', '探險', '運動'],
-    desc: '射手座的人熱愛自由，喜歡探索未知的世界。他們樂觀開朗，誠實直率，對生活充滿熱情，但有時可能顯得過於直言不諱或缺乏耐心。'
+    symbol: 'sagittarius', icon: '♐', 
+    name: { 'zh-TW': '射手座', 'en': 'Sagittarius' }, 
+    dates: { 'zh-TW': '11/23 - 12/21', 'en': 'Nov 23 - Dec 21' },
+    element: '火', elementLabel: { 'zh-TW': '火象星座', 'en': 'Fire Sign' },
+    ruler: { 'zh-TW': '木星', 'en': 'Jupiter' },
+    traits: { 
+      'zh-TW': ['自由', '樂觀', '冒險', '誠實', '直率', '好奇'], 
+      'en': ['Freedom', 'Optimistic', 'Adventurous', 'Honest', 'Direct', 'Curious'] 
+    },
+    career: { 
+      'zh-TW': ['旅遊', '教育', '出版', '探險', '運動'], 
+      'en': ['Tourism', 'Education', 'Publishing', 'Exploration', 'Sports'] 
+    },
+    desc: { 
+      'zh-TW': '射手座的人熱愛自由，喜歡探索未知的世界。他們樂觀開朗，誠實直率，對生活充滿熱情，但有時可能顯得過於直言不諱或缺乏耐心。',
+      'en': 'Sagittarians love freedom and enjoy exploring the unknown world. They are optimistic and cheerful, honest and direct, full of passion for life, but sometimes may seem too frank or lack patience.'
+    }
   },
   {
-    symbol: 'capricorn', icon: '♑', name: '摩羯座', dates: '12/22 - 1/19',
-    element: '土', ruler: '土星',
-    traits: ['野心', '務實', '紀律', '責任', '耐心', '傳統'],
-    career: ['政治', '企業', '工程', '管理', '法律'],
-    desc: '摩羯座的人有著強烈的責任感和野心，願意通過努力工作來達成目標。他們腳踏實地，有耐心，但有時可能顯得過於嚴肅或保守。'
+    symbol: 'capricorn', icon: '♑', 
+    name: { 'zh-TW': '摩羯座', 'en': 'Capricorn' }, 
+    dates: { 'zh-TW': '12/22 - 1/19', 'en': 'Dec 22 - Jan 19' },
+    element: '土', elementLabel: { 'zh-TW': '土象星座', 'en': 'Earth Sign' },
+    ruler: { 'zh-TW': '土星', 'en': 'Saturn' },
+    traits: { 
+      'zh-TW': ['野心', '務實', '紀律', '責任', '耐心', '傳統'], 
+      'en': ['Ambitious', 'Practical', 'Disciplined', 'Responsible', 'Patient', 'Traditional'] 
+    },
+    career: { 
+      'zh-TW': ['政治', '企業', '工程', '管理', '法律'], 
+      'en': ['Politics', 'Business', 'Engineering', 'Management', 'Law'] 
+    },
+    desc: { 
+      'zh-TW': '摩羯座的人有著強烈的責任感和野心，願意通過努力工作來達成目標。他們腳踏實地，有耐心，但有時可能顯得過於嚴肅或保守。',
+      'en': 'Capricorns have a strong sense of responsibility and ambition, willing to achieve goals through hard work. They are down-to-earth and patient, but sometimes may seem too serious or conservative.'
+    }
   },
   {
-    symbol: 'aquarius', icon: '♒', name: '水瓶座', dates: '1/20 - 2/18',
-    element: '風', ruler: '天王星',
-    traits: ['獨立', '創新', '人道', '自由', '理性', '獨特'],
-    career: ['科技', '發明', '社會運動', '人道', '航空'],
-    desc: '水瓶座的人思想前衛，重視個人自由和獨立。他們富有創造力和人道主義精神，喜歡挑戰傳統，但有時可能顯得過於特立獨行或情感疏離。'
+    symbol: 'aquarius', icon: '♒', 
+    name: { 'zh-TW': '水瓶座', 'en': 'Aquarius' }, 
+    dates: { 'zh-TW': '1/20 - 2/18', 'en': 'Jan 20 - Feb 18' },
+    element: '風', elementLabel: { 'zh-TW': '風象星座', 'en': 'Air Sign' },
+    ruler: { 'zh-TW': '天王星', 'en': 'Uranus' },
+    traits: { 
+      'zh-TW': ['獨立', '創新', '人道', '自由', '理性', '獨特'], 
+      'en': ['Independent', 'Innovative', 'Humanitarian', 'Freedom', 'Rational', 'Unique'] 
+    },
+    career: { 
+      'zh-TW': ['科技', '發明', '社會運動', '人道', '航空'], 
+      'en': ['Technology', 'Invention', 'Social Movement', 'Humanitarian', 'Aviation'] 
+    },
+    desc: { 
+      'zh-TW': '水瓶座的人思想前衛，重視個人自由和獨立。他們富有創造力和人道主義精神，喜歡挑戰傳統，但有時可能顯得過於特立獨行或情感疏離。',
+      'en': 'Aquarians are progressive thinkers who value personal freedom and independence. They are creative and humanitarian, likes challenging traditions, but sometimes may seem too unconventional or emotionally detached.'
+    }
   },
   {
-    symbol: 'pisces', icon: '♓', name: '雙魚座', dates: '2/19 - 3/20',
-    element: '水', ruler: '海王星',
-    traits: ['浪漫', '直覺', '敏感', '藝術', '同理', '夢想'],
-    career: ['藝術', '音樂', '電影', '心理', '靈性'],
-    desc: '雙魚座的人富有想像力和同理心，對藝術和靈性有著深厚的興趣。他們敏感而浪漫，但有時可能過於逃避現實或過度理想主義。'
+    symbol: 'pisces', icon: '♓', 
+    name: { 'zh-TW': '雙魚座', 'en': 'Pisces' }, 
+    dates: { 'zh-TW': '2/19 - 3/20', 'en': 'Feb 19 - Mar 20' },
+    element: '水', elementLabel: { 'zh-TW': '水象星座', 'en': 'Water Sign' },
+    ruler: { 'zh-TW': '海王星', 'en': 'Neptune' },
+    traits: { 
+      'zh-TW': ['浪漫', '直覺', '敏感', '藝術', '同理', '夢想'], 
+      'en': ['Romantic', 'Intuitive', 'Sensitive', 'Artistic', 'Empathetic', 'Dreamy'] 
+    },
+    career: { 
+      'zh-TW': ['藝術', '音樂', '電影', '心理', '靈性'], 
+      'en': ['Art', 'Music', 'Film', 'Psychology', 'Spiritual'] 
+    },
+    desc: { 
+      'zh-TW': '雙魚座的人富有想像力和同理心，對藝術和靈性有著深厚的興趣。他們敏感而浪漫，但有時可能過於逃避現實或過度理想主義。',
+      'en': 'Pisceans are imaginative and empathetic, with deep interest in art and spirituality. They are sensitive and romantic, but sometimes can be too escapist or overly idealistic.'
+    }
   }
 ];
 
 let currentFilter = 'all';
+let currentLangData = null;
 
 function createStarfield() {
   const container = document.getElementById('starfield');
@@ -219,50 +373,67 @@ function createStarfield() {
   }
 }
 
+function getZodiacLangData(z) {
+  const lang = currentLang || 'zh-TW';
+  return {
+    name: z.name[lang] || z.name['zh-TW'],
+    dates: z.dates[lang] || z.dates['zh-TW'],
+    elementLabel: z.elementLabel[lang] || z.elementLabel['zh-TW'],
+    ruler: z.ruler[lang] || z.ruler['zh-TW'],
+    traits: z.traits[lang] || z.traits['zh-TW'],
+    career: z.career[lang] || z.career['zh-TW'],
+    desc: z.desc[lang] || z.desc['zh-TW']
+  };
+}
+
 function renderZodiac(data) {
   const grid = document.getElementById('zodiacGrid');
   grid.innerHTML = '';
   
   data.forEach(z => {
+    const ld = getZodiacLangData(z);
     const card = document.createElement('div');
     card.className = 'zodiac-card';
     card.dataset.element = z.element;
-    card.dataset.name = z.name;
+    card.dataset.name = ld.name;
+    
+    const traitTags = ld.traits.map(t => `<span class="trait-tag">${t}</span>`).join('');
+    const careerTags = ld.career.map(c => `<span class="career-tag">${c}</span>`).join('');
     
     card.innerHTML = `
       <div class="card-header" onclick="toggleCard(this.parentElement)">
         <div class="zodiac-icon">${z.icon}</div>
         <div class="zodiac-info">
-          <h3>${z.name}</h3>
-          <div class="zodiac-dates">${z.dates}</div>
+          <h3>${ld.name}</h3>
+          <div class="zodiac-dates">${ld.dates}</div>
         </div>
         <div class="expand-icon">▼</div>
       </div>
       <div class="card-body">
         <div class="detail-grid">
           <div class="detail-item">
-            <div class="label">守護星</div>
-            <div class="value">${z.ruler}</div>
+            <div class="label" data-i18n="label_ruler">守護星</div>
+            <div class="value">${ld.ruler}</div>
           </div>
           <div class="detail-item">
-            <div class="label">元素</div>
-            <div class="value">${z.element}象星座</div>
+            <div class="label" data-i18n="label_element">元素</div>
+            <div class="value">${ld.elementLabel}</div>
           </div>
         </div>
         
         <div class="traits">
-          <h4>✨ 性格特質</h4>
+          <h4 data-i18n="trait_personality">✨ 性格特質</h4>
           <div class="trait-tags">
-            ${z.traits.map(t => `<span class="trait-tag">${t}</span>`).join('')}
+            ${traitTags}
           </div>
         </div>
         
-        <p class="description">${z.desc}</p>
+        <p class="description">${ld.desc}</p>
         
         <div class="career-section">
-          <h4>💼 適合職業</h4>
+          <h4 data-i18n="career_suitable">💼 適合職業</h4>
           <div class="career-tags">
-            ${z.career.map(c => `<span class="career-tag">${c}</span>`).join('')}
+            ${careerTags}
           </div>
         </div>
       </div>
@@ -279,7 +450,8 @@ function toggleCard(card) {
 function filterByElement(element) {
   currentFilter = element;
   document.querySelectorAll('.filter-tag').forEach(tag => {
-    tag.classList.toggle('active', tag.dataset.filter === element);
+    const filterValue = tag.getAttribute('data-filter');
+    tag.classList.toggle('active', filterValue === element);
   });
   
   let filtered = zodiacData;
@@ -289,7 +461,10 @@ function filterByElement(element) {
   
   const searchText = document.getElementById('searchInput').value.toLowerCase();
   if (searchText) {
-    filtered = filtered.filter(z => z.name.toLowerCase().includes(searchText));
+    filtered = filtered.filter(z => {
+      const ld = getZodiacLangData(z);
+      return ld.name.toLowerCase().includes(searchText);
+    });
   }
   
   renderZodiac(filtered);
@@ -304,15 +479,33 @@ function filterZodiac() {
   }
   
   if (searchText) {
-    filtered = filtered.filter(z => z.name.toLowerCase().includes(searchText));
+    filtered = filtered.filter(z => {
+      const ld = getZodiacLangData(z);
+      return ld.name.toLowerCase().includes(searchText);
+    });
   }
   
   renderZodiac(filtered);
 }
 
+// Listen for language changes
+window.addEventListener('languageChanged', function(e) {
+  renderZodiac(zodiacData.filter(z => {
+    if (currentFilter !== 'all' && z.element !== currentFilter) return false;
+    const ld = getZodiacLangData(z);
+    const searchText = document.getElementById('searchInput').value.toLowerCase();
+    if (searchText && !ld.name.toLowerCase().includes(searchText)) return false;
+    return true;
+  }));
+});
+
 // Initialize
-createStarfield();
-renderZodiac(zodiacData);
+document.addEventListener('DOMContentLoaded', function() {
+  initLanguage();
+  document.getElementById('langToggle').innerHTML = getLangToggleHTML();
+  createStarfield();
+  renderZodiac(zodiacData);
+});
 </script>
 </body>
 </html>
