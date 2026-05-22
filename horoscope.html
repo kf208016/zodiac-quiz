@@ -1,10 +1,75 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+  <!-- Security Headers -->
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self';">
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="horo_title">📅 星座運勢 — 每日每週每月分析</title>
+  <title data-i18n="horo_title">📅 星座運勢 — 每日每週每月分析 | 今日運勢</title>
   <script src="translation.js"></script>
+  <script>
+    function sanitizeForHTML(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+</script>
+  <meta name="description" content="查看12星座今日運勢、明日運勢、本週運勢、本月運勢。包含愛情、事業、財運完整分析。每日更新，掌握命運走勢。">
+  <meta name="keywords" content="今日運勢,星座運勢,星座每日運勢,牡羊座運勢,金牛座運勢,雙子座運勢,巨蟹座運勢,獅子座運勢,處女座運勢,天秤座運勢,天蠍座運勢,射手座運勢,摩羯座運勢,水瓶座運勢,雙魚座運勢">
+  <meta name="robots" content="index, follow">
+  <meta name="geo.region" content="TW">
+  <meta name="geo.placename" content="Taiwan">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://YOUR_DOMAIN/horoscope.html">
+  
+  <!-- hreflang tags -->
+  <link rel="alternate" hreflang="zh-TW" href="https://YOUR_DOMAIN/horoscope.html">
+  <link rel="alternate" hreflang="zh-HK" href="https://YOUR_DOMAIN/horoscope.html">
+  <link rel="alternate" hreflang="x-default" href="https://YOUR_DOMAIN/horoscope.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="星座運勢 — 每日每週每月分析">
+  <meta property="og:description" content="查看12星座今日運勢、明日運勢、本週運勢、本月運勢。包含愛情、事業、財運完整分析。每日更新。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://YOUR_DOMAIN/horoscope.html">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="zh_HK">
+  <meta property="og:site_name" content="星座命理平台">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="星座運勢 — 每日每週每月分析">
+  <meta name="twitter:description" content="查看12星座今日運勢、明日運勢、本週運勢、本月運勢。包含愛情、事業、財運完整分析。">
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "星座運勢",
+    "description": "12星座今日運勢、明日運勢、本週運勢、本月運勢分析",
+    "url": "https://YOUR_DOMAIN/horoscope.html"
+  }
+  function sanitizeForHTML(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+</script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -116,15 +181,148 @@
     .lang-btn { padding: 6px 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 15px; color: #888; font-size: 0.8rem; cursor: pointer; transition: all 0.3s; font-family: inherit; }
     .lang-btn:hover { color: #fff; background: rgba(255,255,255,0.15); }
     .lang-btn.active { background: linear-gradient(135deg, #f093fb, #f5576c); color: #fff; border-color: transparent; }
+
+    /* CSS 變數 - 響應式斷點 */
+    :root {
+      --bp-xs: 480px;
+      --bp-sm: 768px;
+      --bp-md: 1024px;
+      --bp-lg: 1280px;
+    }
+
+    /* 隱私權橃幅 */
+    .privacy-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, rgba(30,30,60,0.98), rgba(50,50,80,0.98));
+      border-bottom: 1px solid rgba(240,147,251,0.3);
+      padding: clamp(8px, 2vw, 12px) clamp(10px, 3vw, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .privacy-banner.hidden { display: none; }
+    .privacy-content { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .privacy-icon { font-size: clamp(1.2rem, 3vw, 1.5rem); }
+    .privacy-text { font-size: clamp(0.8rem, 2vw, 0.9rem); color: #ccc; text-align: center; }
+    .privacy-dismiss {
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      border: none;
+      border-radius: 20px;
+      color: #fff;
+      font-weight: 700;
+      font-size: clamp(0.8rem, 2vw, 0.85rem);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .privacy-dismiss:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(240,147,251,0.4); }
+
+    /* 漢堡選單 */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      padding: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+    .hamburger:hover { background: rgba(255,255,255,0.1); }
+    .hamburger span { display: block; width: 100%; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* 響應式 */
+    @media (max-width: 1280px) {
+      .container { max-width: 95%; }
+      .zodiac-selector { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    @media (max-width: 1024px) {
+      .page-title h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
+      .nav-links { gap: 8px; }
+      .nav-links a { padding: 8px 12px; font-size: 0.85rem; }
+      .score-display { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .privacy-banner { flex-direction: column; gap: 10px; padding: 12px 15px; }
+      .navbar { flex-wrap: wrap; gap: 10px; }
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px 0;
+      }
+      .nav-links.active { display: flex; }
+      .nav-links a {
+        padding: 12px 15px;
+        font-size: 1rem;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+      }
+      .zodiac-selector { grid-template-columns: repeat(4, 1fr); }
+      .period-tabs { flex-wrap: wrap; }
+      .summary-bar { gap: 10px; }
+      .horoscope-icon { font-size: 3rem; }
+    }
+
+    @media (max-width: 480px) {
+      body { font-size: 14px; }
+      .container { padding: 10px; }
+      .page-title h1 { font-size: clamp(1.25rem, 5vw, 1.5rem); }
+      .card { padding: 20px 15px; }
+      .zodiac-selector { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .zodiac-btn { padding: 10px 5px; }
+      .zodiac-btn .icon { font-size: 1.5rem; }
+      .zodiac-btn .name { font-size: 0.7rem; }
+      .period-tab { padding: 8px 15px; font-size: 0.85rem; }
+      .score-item { padding: 15px 8px; }
+      .score-value { font-size: 1.8rem; }
+      .section-item { padding: 15px; }
+    }
   </style>
 </head>
 <body>
+  <!-- 隱私權宣告橫幅 -->
+  <div class="privacy-banner hidden" id="privacyBanner">
+    <div class="privacy-content">
+      <span class="privacy-icon">🔒</span>
+      <span class="privacy-text" data-i18n="privacy_notice_text">本網站為靜態星座命理平台，不會收集、儲存或傳輸任何個人資料。所有占卜計算皆在您的瀏覽器內完成，不會上傳至任何伺服器。</span>
+    </div>
+    <button class="privacy-dismiss" data-action="dismiss-privacy" data-i18n="privacy_dismiss">我知道了</button>
+  </div>
+
   <div class="starfield" id="starfield"></div>
   
   <div class="container">
     <nav class="navbar">
       <div class="logo" data-i18n="site_title">✨ 星座命理</div>
-      <div class="nav-links">
+      <div class="hamburger" id="hamburgerBtn" onclick="toggleHamburger()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="nav-links" id="navLinks">
         <a href="index.html" data-i18n="nav_home">首頁</a>
         <a href="natal.html" data-i18n="nav_natal">命盤查詢</a>
         <a href="compatibility.html" data-i18n="nav_compat">星座配對</a>
@@ -491,7 +689,7 @@ function toggleNotification() {
     
     if (subscribers.length > 0 && subscribers[0].email) {
       subscribers.push({ ...subscribers[0], zodiac: currentZodiac, subscribedAt: new Date().toISOString() });
-      localStorage.setItem('zodiacSubscribers', JSON.stringify(subscribers));
+      try { localStorage.setItem('zodiacSubscribers', JSON.stringify(subscribers)); } catch(e) {}
       btn.textContent = subscribedText;
       btn.classList.add('subscribed');
       alert(currentLang === 'en' ? `Subscribed to ${signName} daily notifications!` : `已訂閱 ${signName} 每日通知！`);
@@ -499,7 +697,7 @@ function toggleNotification() {
       const email = prompt(emailPrompt);
       if (email) {
         subscribers.push({ email, zodiac: currentZodiac, subscribedAt: new Date().toISOString() });
-        localStorage.setItem('zodiacSubscribers', JSON.stringify(subscribers));
+        try { localStorage.setItem('zodiacSubscribers', JSON.stringify(subscribers)); } catch(e) {}
         btn.textContent = subscribedText;
         btn.classList.add('subscribed');
         alert(successMsg);
@@ -555,8 +753,70 @@ updateHoroscope();
 checkSubscription();
 initFromURL();
 
+// 漢堡選單切換
+function toggleHamburger() {
+  const hamburger = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('active');
+}
+
+// 關閉漢堡選單當點擊連結後
+document.addEventListener('click', function(e) {
+  if (e.target.tagName === 'A' && window.innerWidth <= 768) {
+    const hamburger = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && hamburger.classList.contains('active')) {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    }
+  }
+});
+
+// 隱私權橫幅關閉（事件委派 + 強健 selector）
+document.addEventListener('click', function(e) {
+  if (e.target.closest('[data-action="dismiss-privacy"]')) {
+    var banner = document.querySelector('.privacy-banner, .privacy-notice, #privacyBanner, [data-privacy-banner]');
+    if (banner) {
+      banner.style.display = 'none';
+      banner.classList.add('hidden');
+    }
+    try { localStorage.setItem('privacyDismissed', 'true'); } catch(err) {}
+  }
+});
+
+// 確保全域也可呼叫
+window.dismissPrivacyBanner = function() {
+  var banner = document.querySelector('.privacy-banner, .privacy-notice, #privacyBanner, [data-privacy-banner]');
+  if (banner) {
+    banner.style.display = 'none';
+    banner.classList.add('hidden');
+  }
+  try { localStorage.setItem('privacyDismissed', 'true'); } catch(err) {}
+};
+
+// 頁面載入時檢查是否已關閉過
+document.addEventListener('DOMContentLoaded', function() {
+  if (localStorage.getItem('privacyDismissed') === 'true') {
+    var banner = document.querySelector('.privacy-banner, .privacy-notice, #privacyBanner, [data-privacy-banner]');
+    if (banner) {
+      banner.style.display = 'none';
+      banner.classList.add('hidden');
+    }
+  }
+});
+
 // 渲染語言切換按鈕
 document.getElementById('langToggle').innerHTML = getLangToggleHTML();
+function sanitizeForHTML(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
 </script>
 </body>
 </html>

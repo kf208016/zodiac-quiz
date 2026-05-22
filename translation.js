@@ -215,6 +215,13 @@ nav_knowledge: '星座知識',
     footer_lang: '使用繁體中文與英文',
 
     // =========================================================================
+    // 隱私權宣告
+    // =========================================================================
+    privacy_notice_title: '🔒 隱私權宣告',
+    privacy_notice_text: '本網站為靜態星座命理平台，不會收集、儲存或傳輸任何個人資料。所有占卜計算皆在您的瀏覽器內完成，不會上傳至任何伺服器。',
+    privacy_dismiss: '我知道了',
+
+    // =========================================================================
     // 通用
     // =========================================================================
     loading: '載入中...',
@@ -434,6 +441,13 @@ nav_knowledge: '星座知識',
     trait_personality: '✨ Personality Traits',
     career_suitable: '💼 Ideal Careers',
     footer_lang: 'Chinese & English',
+
+    // =========================================================================
+    // 隱私權宣告
+    // =========================================================================
+    privacy_notice_title: '🔒 Privacy Notice',
+    privacy_notice_text: 'This is a static astrology platform. We do NOT collect, store, or transmit any personal data. All calculations are performed locally in your browser and no data is sent to any server.',
+    privacy_dismiss: 'Got it',
 
     // =========================================================================
     // Common

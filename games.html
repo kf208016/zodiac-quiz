@@ -1,9 +1,43 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+  <!-- Security Headers -->
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self';">
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎮 星座遊戲 — 測驗你的星座實力</title>
+  <title>🎮 星座遊戲 — 測驗你的星座實力 | 星座命理平台</title>
+  <meta name="description" content="多種星座小遊戲，考驗你的反應與速度。放鬆休閒的最佳選擇，適合星座愛好者打發時間。">
+  <meta name="keywords" content="星座遊戲,小遊戲,星座休閒,星座放鬆">
+  <meta name="robots" content="index, follow">
+  <meta name="geo.region" content="TW">
+  <meta name="geo.placename" content="Taiwan">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://YOUR_DOMAIN/games.html">
+  
+  <!-- hreflang tags -->
+  <link rel="alternate" hreflang="zh-TW" href="https://YOUR_DOMAIN/games.html">
+  <link rel="alternate" hreflang="zh-HK" href="https://YOUR_DOMAIN/games.html">
+  <link rel="alternate" hreflang="x-default" href="https://YOUR_DOMAIN/games.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="星座遊戲 — 測驗你的星座實力">
+  <meta property="og:description" content="多種星座小遊戲，考驗你的反應與速度。放鬆休閒的最佳選擇。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://YOUR_DOMAIN/games.html">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="zh_HK">
+  <meta property="og:site_name" content="星座命理平台">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="星座遊戲 — 測驗你的星座實力">
+  <meta name="twitter:description" content="多種星座小遊戲，考驗你的反應與速度。">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -112,10 +146,57 @@
     .footer { text-align: center; padding: 40px 0; color: #666; font-size: 0.9rem; }
     .footer a { color: #aaa; text-decoration: none; }
     .footer a:hover { color: #fff; }
+  
+    /* 隱私權橫幅 */
+    .privacy-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, rgba(30,30,60,0.98), rgba(15,15,40,0.98));
+      border-bottom: 1px solid rgba(240,147,251,0.3);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #ccc;
+      backdrop-filter: blur(10px);
+    }
+    .privacy-icon { font-size: 1.1rem; }
+    .privacy-text { flex: 1; max-width: 800px; line-height: 1.5; }
+    .privacy-dismiss {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      border: none;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .privacy-dismiss:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(240,147,251,0.4); }
+    .privacy-banner.hidden { display: none; }
+    @media (max-width: 768px) {
+      .privacy-banner { flex-wrap: wrap; gap: 8px; padding: 10px 15px; }
+      .privacy-text { font-size: 0.8rem; }
+    }
+
   </style>
 </head>
-<body>
-  <div class="starfield" id="starfield"></div>
+
+  <div class="starfield"
+  
+  <!-- 隱私權宣告橫幅 -->
+  <div class="privacy-banner hidden" id="privacyBanner">
+    <span class="privacy-icon">🔒</span>
+    <span class="privacy-text" data-i18n="privacy_notice_text">本網站為靜態星座命理平台，不會收集、儲存或傳輸任何個人資料。所有占卜計算皆在您的瀏覽器內完成，不會上傳至任何伺服器。</span>
+    <button class="privacy-dismiss" data-action="dismiss-privacy" data-i18n="privacy_dismiss">我知道了</button>
+  </div>
+ id="starfield"></div>
   
   <div class="container">
     <nav class="navbar">
@@ -634,7 +715,50 @@ function endTriviaGame() {
 }
 
 // 初始化
-createStarfield();
-</script>
+    createStarfield();
+
+    // 隱私權橫幅關閉（事件委派 + 強健 selector）
+document.addEventListener('click', function(e) {
+  if (e.target.closest('[data-action="dismiss-privacy"]')) {
+    var banner = document.querySelector('.privacy-banner, .privacy-notice, #privacyBanner, [data-privacy-banner]');
+    if (banner) {
+      banner.style.display = 'none';
+      banner.classList.add('hidden');
+    }
+    try { localStorage.setItem('privacyDismissed', 'true'); } catch(err) {}
+  }
+});
+
+// 確保全域也可呼叫
+window.dismissPrivacyBanner = function() {
+  var banner = document.querySelector('.privacy-banner, .privacy-notice, #privacyBanner, [data-privacy-banner]');
+  if (banner) {
+    banner.style.display = 'none';
+    banner.classList.add('hidden');
+  }
+  try { localStorage.setItem('privacyDismissed', 'true'); } catch(err) {}
+};
+
+// 頁面載入時檢查是否已關閉過
+document.addEventListener('DOMContentLoaded', function() {
+  if (localStorage.getItem('privacyDismissed') === 'true') {
+    var banner = document.querySelector('.privacy-banner, .privacy-notice, #privacyBanner, [data-privacy-banner]');
+    if (banner) {
+      banner.style.display = 'none';
+      banner.classList.add('hidden');
+    }
+  }
+});
+
+    function sanitizeForHTML(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
 </body>
 </html>
